@@ -6,11 +6,11 @@
 |---|---|---|
 | Planta, plantas y año de los edificios | Dirección General del Catastro, servicio INSPIRE (edificios de Sueca) | Uso libre citando la fuente |
 | Altura de los edificios y cota del suelo | PNOA-LiDAR 2015 (www.scne.es), distribuido por el Institut Cartogràfic Valencià | CC BY 4.0, según dadesobertes.gva.es |
-| Calles | © colaboradores de OpenStreetMap | ODbL 1.0 |
-| Trazado del pavimento de la plaza | Ortofoto PNOA, © Instituto Geográfico Nacional | CC BY 4.0 |
+| Calles y negocios | © colaboradores de OpenStreetMap | ODbL 1.0 |
+| Trazado del pavimento de la plaza, de las calles y del parque | Ortofoto PNOA, © Instituto Geográfico Nacional | CC BY 4.0 |
 | Motor | three.js 0.170 | MIT |
 
-Las texturas (piedra, adoquín, ladrillo, hojas…) las generan `scripts/texturas.py` y `scripts/texturas_suelo.py`; no salen de ninguna foto. No hay dentro ninguna imagen, textura ni geometría de Google Maps ni de Street View.
+Las texturas (piedra, adoquín, ladrillo, hojas…) las generan `scripts/texturas.py`, `scripts/texturas_suelo.py` y `scripts/texturas_norte.py`; no salen de ninguna foto. No hay dentro ninguna imagen, textura ni geometría de Google Maps ni de Street View.
 
 ## Qué está basado en qué
 
@@ -20,6 +20,10 @@ Las texturas (piedra, adoquín, ladrillo, hojas…) las generan `scripts/textura
 - **Inventado sin foto:** lo que se ve dentro de los cristales, la suciedad de las paredes, casi todas las antenas y aires, y los huecos del lado oeste del Ayuntamiento.
 - **Tipo real, sitio aproximado:** farolas, bancos, mesas, sombrillas, bolardos, árboles, palmeras. Los coches son inventados.
 - **Suelo:** la calzada junto a la plaza es adoquín, como en las fotos. Pasos de cebra, pasos elevados y bordillo amarillo, calcados de la ortofoto y las fotos. Reserva de taxis y marcas amarillas de la iglesia, aproximadas. El Carrer de la Punta es de adoquín, como en las capturas. Los charcos, las tapas y los registros son inventados.
+- **Sequial, la Punta y l'Estació, con datos:** planta, número de plantas, año y altura de los 331 edificios; sitio, altura y copa de los árboles grandes (LiDAR 2015); ejes de calle, plazas y paseos del parque y pasos de cebra (ortofoto).
+- **Sequial, la Punta y l'Estació, con fotos:** pilares cerámicos de la entrada del parque, balaustrada (1920), templete, monumento a José Serrano, busto de Bernat i Baldoví, pórtico de las Escoles Carrasquer (1928), fachada y marquesina de la estación, adoquín y aceras del Sequial.
+- **Sequial, la Punta y l'Estació, inventado:** casi todas las fachadas (ventanas, balcones y colores), el pavimento de la Punta más allá del cruce (no hay foto actual), los paseos menores del parque, los juegos infantiles, la forma de la fuente, los matorrales, la especie de casi todos los árboles, los coches y el sitio de contenedores, bancos y farolas.
+- **Negocios** (revisados el 22-12-2026): comprobados en otra fuente, Farmàcia Torregrosa, Flors Natura, Mossets y La Nova Clau. Solo constan en OpenStreetMap, con datos antiguos, y pueden haber cerrado: Llibreria Sant Pere, Helados Artesanos Baldoví, Bazar Gran Europa, Fruteria Mortes, Mayordomo, Frajuvier y Llibreria Tres i Quatre. El rótulo de Mercadona sale de una foto. El diseño de todos los rótulos es inventado: no se ha copiado ningún logotipo.
 - **Sonido y palomas:** inventados; no hay grabaciones.
 - **Ideas de técnica:** «Afterlight», demo de OpenAI. No se ha copiado código ni recursos.
 
@@ -236,3 +240,74 @@ Sirvieron para mirar y medir; ninguna está dentro del visor.
 | [Sueca 72.jpg](https://commons.wikimedia.org/wiki/File:Sueca_72.jpg) | Millars | CC BY-SA 4.0 |
 | [Sueca 74.jpg](https://commons.wikimedia.org/wiki/File:Sueca_74.jpg) | Millars | CC BY-SA 4.0 |
 | [Sueca 75.jpg](https://commons.wikimedia.org/wiki/File:Sueca_75.jpg) | Millars | CC BY-SA 4.0 |
+
+### Sequial, la Punta y l'Estació
+
+El autor de cada una figura en su ficha de Commons.
+
+| Archivo | Licencia |
+|---|---|
+| [Bust of Bernat i Baldoví at Passeig de l'Estació, Sueca.jpg](https://commons.wikimedia.org/wiki/File:Bust_of_Bernat_i_Baldov%C3%AD_at_Passeig_de_l%27Estaci%C3%B3,_Sueca.jpg) | CC BY-SA 4.0 |
+| [Parque de la Estación, Sueca 03.jpg](https://commons.wikimedia.org/wiki/File:Parque_de_la_Estaci%C3%B3n,_Sueca_03.jpg) | CC BY-SA 4.0 |
+| [Parque de la Estación, Sueca 04.jpg](https://commons.wikimedia.org/wiki/File:Parque_de_la_Estaci%C3%B3n,_Sueca_04.jpg) | CC BY-SA 4.0 |
+| [Parque de la Estación, Sueca 05.jpg](https://commons.wikimedia.org/wiki/File:Parque_de_la_Estaci%C3%B3n,_Sueca_05.jpg) | CC BY-SA 4.0 |
+| [Paseo de la estación de Sueca 11.jpg](https://commons.wikimedia.org/wiki/File:Paseo_de_la_estaci%C3%B3n_de_Sueca_11.jpg) | CC BY-SA 4.0 |
+| [Paseo de la estación de Sueca 15.jpg](https://commons.wikimedia.org/wiki/File:Paseo_de_la_estaci%C3%B3n_de_Sueca_15.jpg) | CC BY-SA 4.0 |
+| [Paseo de la estación de Sueca 17.jpg](https://commons.wikimedia.org/wiki/File:Paseo_de_la_estaci%C3%B3n_de_Sueca_17.jpg) | CC BY-SA 4.0 |
+| [Paseo de la estación de Sueca 19.jpg](https://commons.wikimedia.org/wiki/File:Paseo_de_la_estaci%C3%B3n_de_Sueca_19.jpg) | CC BY-SA 4.0 |
+| [Passeig de l'Estació, Sueca 01.jpg](https://commons.wikimedia.org/wiki/File:Passeig_de_l%27Estaci%C3%B3,_Sueca_01.jpg) | CC BY-SA 3.0 |
+| [Senyals al passeig de l'Estació de Sueca.jpg](https://commons.wikimedia.org/wiki/File:Senyals_al_passeig_de_l%27Estaci%C3%B3_de_Sueca.jpg) | CC BY-SA 4.0 |
+| [Sueca - Passeig de l'Estació 01.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Passeig_de_l%27Estaci%C3%B3_01.jpg) | CC0 |
+| [Sueca - Passeig de l'Estació 02.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Passeig_de_l%27Estaci%C3%B3_02.jpg) | CC0 |
+| [Sueca - Passeig de l'Estació 03.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Passeig_de_l%27Estaci%C3%B3_03.jpg) | CC0 |
+| [Sueca - Passeig de l'Estació 04.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Passeig_de_l%27Estaci%C3%B3_04.jpg) | CC0 |
+| [Sueca - Passeig de l'Estació 05.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Passeig_de_l%27Estaci%C3%B3_05.jpg) | CC0 |
+| [Sueca - Passeig de l'Estació 06.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Passeig_de_l%27Estaci%C3%B3_06.jpg) | CC0 |
+| [Sueca - Passeig de l'Estació 07.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Passeig_de_l%27Estaci%C3%B3_07.jpg) | CC0 |
+| [Sueca - Passeig de l'Estació 08.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Passeig_de_l%27Estaci%C3%B3_08.jpg) | CC0 |
+| [Templet del Passeig de l'Estació de Sueca 01.jpg](https://commons.wikimedia.org/wiki/File:Templet_del_Passeig_de_l%27Estaci%C3%B3_de_Sueca_01.jpg) | CC BY-SA 4.0 |
+| [Templet del Passeig de l'Estació de Sueca 02.jpg](https://commons.wikimedia.org/wiki/File:Templet_del_Passeig_de_l%27Estaci%C3%B3_de_Sueca_02.jpg) | CC BY-SA 4.0 |
+| [Templet del Passeig de l'Estació de Sueca 03.jpg](https://commons.wikimedia.org/wiki/File:Templet_del_Passeig_de_l%27Estaci%C3%B3_de_Sueca_03.jpg) | CC BY-SA 4.0 |
+| [Templet del Passeig de l'Estació de Sueca 04.jpg](https://commons.wikimedia.org/wiki/File:Templet_del_Passeig_de_l%27Estaci%C3%B3_de_Sueca_04.jpg) | CC BY-SA 4.0 |
+| [Vista del templet del passeig de l'Estació, Sueca.jpg](https://commons.wikimedia.org/wiki/File:Vista_del_templet_del_passeig_de_l%27Estaci%C3%B3,_Sueca.jpg) | CC BY-SA 4.0 |
+| [Bust de Bernat i Baldoví.jpg](https://commons.wikimedia.org/wiki/File:Bust_de_Bernat_i_Baldov%C3%AD.jpg) | CC BY-SA 4.0 |
+| [Busto de Bernat i Baldoví 01.jpg](https://commons.wikimedia.org/wiki/File:Busto_de_Bernat_i_Baldov%C3%AD_01.jpg) | CC BY-SA 3.0 |
+| [Busto de Bernat i Baldoví 02.jpg](https://commons.wikimedia.org/wiki/File:Busto_de_Bernat_i_Baldov%C3%AD_02.jpg) | CC BY-SA 3.0 |
+| [Estació de Sueca, andanes i vies.jpg](https://commons.wikimedia.org/wiki/File:Estaci%C3%B3_de_Sueca,_andanes_i_vies.jpg) | CC BY-SA 4.0 |
+| [Estació de Sueca, bancs.JPG](https://commons.wikimedia.org/wiki/File:Estaci%C3%B3_de_Sueca,_bancs.JPG) | CC BY-SA 4.0 |
+| [Estació de Sueca, exterior.JPG](https://commons.wikimedia.org/wiki/File:Estaci%C3%B3_de_Sueca,_exterior.JPG) | CC BY-SA 4.0 |
+| [Estació de Sueca, vista.JPG](https://commons.wikimedia.org/wiki/File:Estaci%C3%B3_de_Sueca,_vista.JPG) | CC BY-SA 4.0 |
+| [Estació de tren de Sueca.JPG](https://commons.wikimedia.org/wiki/File:Estaci%C3%B3_de_tren_de_Sueca.JPG) | CC BY-SA 4.0 |
+| [Estación de tren de Sueca 01.jpg](https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_de_tren_de_Sueca_01.jpg) | CC BY-SA 4.0 |
+| [Paseo de la estación de Sueca 03.jpg](https://commons.wikimedia.org/wiki/File:Paseo_de_la_estaci%C3%B3n_de_Sueca_03.jpg) | CC BY-SA 4.0 |
+| [Paseo de la estación de Sueca 05.jpg](https://commons.wikimedia.org/wiki/File:Paseo_de_la_estaci%C3%B3n_de_Sueca_05.jpg) | CC BY-SA 4.0 |
+| [Paseo de la estación de Sueca 06.jpg](https://commons.wikimedia.org/wiki/File:Paseo_de_la_estaci%C3%B3n_de_Sueca_06.jpg) | CC BY-SA 4.0 |
+| [Paseo de la estación de Sueca 07.jpg](https://commons.wikimedia.org/wiki/File:Paseo_de_la_estaci%C3%B3n_de_Sueca_07.jpg) | CC BY-SA 4.0 |
+| [Paseo de la estación de Sueca 12.jpg](https://commons.wikimedia.org/wiki/File:Paseo_de_la_estaci%C3%B3n_de_Sueca_12.jpg) | CC BY-SA 4.0 |
+| [Paseo de la estación de Sueca 13.jpg](https://commons.wikimedia.org/wiki/File:Paseo_de_la_estaci%C3%B3n_de_Sueca_13.jpg) | CC BY-SA 4.0 |
+| [Paseo de la estación de Sueca 14.jpg](https://commons.wikimedia.org/wiki/File:Paseo_de_la_estaci%C3%B3n_de_Sueca_14.jpg) | CC BY-SA 4.0 |
+| [Paseo de la estación de Sueca 16.jpg](https://commons.wikimedia.org/wiki/File:Paseo_de_la_estaci%C3%B3n_de_Sueca_16.jpg) | CC BY-SA 4.0 |
+| [Paseo de la estación de Sueca 18.jpg](https://commons.wikimedia.org/wiki/File:Paseo_de_la_estaci%C3%B3n_de_Sueca_18.jpg) | CC BY-SA 4.0 |
+| [Sueca, estació de tren.JPG](https://commons.wikimedia.org/wiki/File:Sueca,_estaci%C3%B3_de_tren.JPG) | CC BY-SA 4.0 |
+| [Sueca - Passeig de l'Estació, Monumento a José Serrano Simeón 1.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Passeig_de_l%27Estaci%C3%B3,_Monumento_a_Jos%C3%A9_Serrano_Sime%C3%B3n_1.jpg) | CC0 |
+| [Sueca - Passeig de l'Estació, Monumento a José Serrano Simeón 2.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Passeig_de_l%27Estaci%C3%B3,_Monumento_a_Jos%C3%A9_Serrano_Sime%C3%B3n_2.jpg) | CC0 |
+| [Sueca 56.jpg](https://commons.wikimedia.org/wiki/File:Sueca_56.jpg) | CC BY-SA 4.0 |
+| [Sueca 57.jpg](https://commons.wikimedia.org/wiki/File:Sueca_57.jpg) | CC BY-SA 4.0 |
+| [Carrer del Sequial, Sueca 01.jpg](https://commons.wikimedia.org/wiki/File:Carrer_del_Sequial,_Sueca_01.jpg) | CC BY-SA 3.0 |
+| [Carrer del Sequial, Sueca 02.jpg](https://commons.wikimedia.org/wiki/File:Carrer_del_Sequial,_Sueca_02.jpg) | CC BY-SA 3.0 |
+| [Edifici al Carrer del Sequial, Sueca 01.jpg](https://commons.wikimedia.org/wiki/File:Edifici_al_Carrer_del_Sequial,_Sueca_01.jpg) | CC BY-SA 4.0 |
+| [Edifici al Carrer del Sequial, Sueca 02.jpg](https://commons.wikimedia.org/wiki/File:Edifici_al_Carrer_del_Sequial,_Sueca_02.jpg) | CC BY-SA 4.0 |
+| [Porta de edifici al Carrer del Sequial, Sueca 01.jpg](https://commons.wikimedia.org/wiki/File:Porta_de_edifici_al_Carrer_del_Sequial,_Sueca_01.jpg) | CC BY-SA 4.0 |
+| [Porta modernista al carrer del Sequial, Sueca.JPG](https://commons.wikimedia.org/wiki/File:Porta_modernista_al_carrer_del_Sequial,_Sueca.JPG) | CC BY-SA 4.0 |
+| [Sueca, carrer del Sequial.JPG](https://commons.wikimedia.org/wiki/File:Sueca,_carrer_del_Sequial.JPG) | CC BY-SA 4.0 |
+| [Sueca 02b.jpg](https://commons.wikimedia.org/wiki/File:Sueca_02b.jpg) | CC0 |
+| [Carrer de la Punta, Sueca.jpg](https://commons.wikimedia.org/wiki/File:Carrer_de_la_Punta,_Sueca.jpg) | CC BY-SA 3.0 |
+| [Carrer del Sequial de Sueca.jpg](https://commons.wikimedia.org/wiki/File:Carrer_del_Sequial_de_Sueca.jpg) | CC BY-SA 4.0 |
+| [Carrer del Sequial de Sueca amb el campanar al fons.JPG](https://commons.wikimedia.org/wiki/File:Carrer_del_Sequial_de_Sueca_amb_el_campanar_al_fons.JPG) | CC BY-SA 4.0 |
+| [Diversas fotos de Sueca 36.jpg](https://commons.wikimedia.org/wiki/File:Diversas_fotos_de_Sueca_36.jpg) | CC BY-SA 4.0 |
+| [Diversas fotos de Sueca 37.jpg](https://commons.wikimedia.org/wiki/File:Diversas_fotos_de_Sueca_37.jpg) | CC BY-SA 4.0 |
+| [Edifici al carrer de la Punta 27, Sueca 01.jpg](https://commons.wikimedia.org/wiki/File:Edifici_al_carrer_de_la_Punta_27,_Sueca_01.jpg) | CC BY-SA 3.0 |
+| [Edifici al carrer de la Punta 27, Sueca 02.jpg](https://commons.wikimedia.org/wiki/File:Edifici_al_carrer_de_la_Punta_27,_Sueca_02.jpg) | CC BY-SA 3.0 |
+| [Edificio singular en Sueca.jpg](https://commons.wikimedia.org/wiki/File:Edificio_singular_en_Sueca.jpg) | CC BY-SA 4.0 |
+| [Sueca 06b.jpg](https://commons.wikimedia.org/wiki/File:Sueca_06b.jpg) | CC0 |
+| [Sueca 69.jpg](https://commons.wikimedia.org/wiki/File:Sueca_69.jpg) | CC BY-SA 4.0 |
