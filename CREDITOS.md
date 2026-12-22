@@ -1,0 +1,237 @@
+# Fuentes y créditos
+
+## Datos
+
+| Qué | Fuente | Licencia |
+|---|---|---|
+| Planta, plantas y año de los edificios | Dirección General del Catastro, servicio INSPIRE (edificios de Sueca) | Uso libre citando la fuente |
+| Altura de los edificios y cota del suelo | PNOA-LiDAR 2015 (www.scne.es), distribuido por el Institut Cartogràfic Valencià | CC BY 4.0, según dadesobertes.gva.es |
+| Calles | © colaboradores de OpenStreetMap | ODbL 1.0 |
+| Trazado del pavimento de la plaza | Ortofoto PNOA, © Instituto Geográfico Nacional | CC BY 4.0 |
+| Motor | three.js 0.170 | MIT |
+
+Las texturas (piedra, adoquín, ladrillo, hojas…) las generan `scripts/texturas.py` y `scripts/texturas_suelo.py`; no salen de ninguna foto. No hay dentro ninguna imagen, textura ni geometría de Google Maps ni de Street View.
+
+## Qué está basado en qué
+
+- **Con fotos y medidas:** fachada este del Ayuntamiento, Casa Santa María, casa azul, edificio de los balcones en cuña, l'Agricultura, els Porxets (arcos y planta alta), torre, cúpula y portada de Sant Pere, INETEC/Santander, edificio de los miradores, los dos bloques blancos del lado este.
+- **Mirando ocho capturas de Street View (junio de 2025):** farmacia Torregrosa, bloque de Carpio y Marvimundo con sus soportales, edificio naranja de esquina, casa de bajo verde azulado y plantas salmón, sus dos vecinas de la Punta y de Cullera, y el cruce: jardineras, valla, señales, punto de recarga, papelera, terraza recogida, cables, bolardos y franjas del suelo. Se miraron a ojo para modelar encima del Catastro; las capturas no están en el programa ni en este repositorio. Medidas aproximadas, con unos 10 a 20 cm de error cerca y más en las fachadas en escorzo. Interiores de escaparate y antenas de la azotea, inventados. No se han copiado los carteles políticos ni las personas.
+- **Solo planta y altura reales, fachada inventada:** todo lo que se tiñe de rosa con «Ver lo inventado» y, sin teñir, la fachada norte y trasera del Ayuntamiento, la casa de la esquina de les Rosanes, la cabecera y el lado sur de la iglesia y las tiendas del interior de els Porxets.
+- **Tipo real, sitio aproximado:** farolas, bancos, mesas, sombrillas, bolardos, árboles, palmeras. Los coches son inventados.
+- **Suelo:** la calzada junto a la plaza es adoquín, como en las fotos. Pasos de cebra, pasos elevados y bordillo amarillo, calcados de la ortofoto y las fotos. Reserva de taxis y marcas amarillas de la iglesia, aproximadas. El Carrer de la Punta es de adoquín, como en las capturas. Los charcos, las tapas y los registros son inventados.
+- **Sonido y palomas:** inventados; no hay grabaciones.
+- **Ideas de técnica:** «Afterlight», demo de OpenAI. No se ha copiado código ni recursos.
+
+## Fotos consultadas (Wikimedia Commons)
+
+Sirvieron para mirar y medir; ninguna está dentro del visor.
+
+| Archivo | Autor | Licencia |
+|---|---|---|
+| [Ajuntament de Sueca.jpg](https://commons.wikimedia.org/wiki/File:Ajuntament_de_Sueca.jpg) | Dorieo | CC BY-SA 3.0 |
+| [Ajuntament i porxets, Sueca, País Valencià.jpg](https://commons.wikimedia.org/wiki/File:Ajuntament_i_porxets,_Sueca,_Pa%C3%ADs_Valenci%C3%A0.jpg) | Joanbanjo | CC BY-SA 4.0 |
+| [Arcades dels porxets de Sueca.JPG](https://commons.wikimedia.org/wiki/File:Arcades_dels_porxets_de_Sueca.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [AytoSueca.JPG](https://commons.wikimedia.org/wiki/File:AytoSueca.JPG) | User:Pelayo2 | CC BY-SA 3.0 |
+| [Capitells i cornisa de la casa de la vila de Sueca.JPG](https://commons.wikimedia.org/wiki/File:Capitells_i_cornisa_de_la_casa_de_la_vila_de_Sueca.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Carcanyol dels porxets de Sueca.JPG](https://commons.wikimedia.org/wiki/File:Carcanyol_dels_porxets_de_Sueca.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Casa de la Vila de Sueca 01.jpg](https://commons.wikimedia.org/wiki/File:Casa_de_la_Vila_de_Sueca_01.jpg) | Millars | CC BY-SA 4.0 |
+| [Els Porxets (Sueca) 01.jpg](https://commons.wikimedia.org/wiki/File:Els_Porxets_(Sueca)_01.jpg) | Millars | CC BY-SA 4.0 |
+| [Els Porxets (Sueca) 02.jpg](https://commons.wikimedia.org/wiki/File:Els_Porxets_(Sueca)_02.jpg) | Millars | CC BY-SA 4.0 |
+| [Els Porxets (Sueca) 03.jpg](https://commons.wikimedia.org/wiki/File:Els_Porxets_(Sueca)_03.jpg) | Millars | CC BY-SA 4.0 |
+| [Escut de Sueca a la pota de l'ajuntament.JPG](https://commons.wikimedia.org/wiki/File:Escut_de_Sueca_a_la_pota_de_l%27ajuntament.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Fanal a la façana de l'ajuntament, Sueca.JPG](https://commons.wikimedia.org/wiki/File:Fanal_a_la_fa%C3%A7ana_de_l%27ajuntament,_Sueca.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Façana de la casa de la vila de Sueca.JPG](https://commons.wikimedia.org/wiki/File:Fa%C3%A7ana_de_la_casa_de_la_vila_de_Sueca.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Llinda amb escut, casa de la vila de Sueca.JPG](https://commons.wikimedia.org/wiki/File:Llinda_amb_escut,_casa_de_la_vila_de_Sueca.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Panell informatiu de la casa de la vila, Sueca.JPG](https://commons.wikimedia.org/wiki/File:Panell_informatiu_de_la_casa_de_la_vila,_Sueca.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Placa i cornisa de la casa de la vila, Sueca.JPG](https://commons.wikimedia.org/wiki/File:Placa_i_cornisa_de_la_casa_de_la_vila,_Sueca.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Plànol Ajuntament de Sueca. Vicent Gascó 1756.jpg](https://commons.wikimedia.org/wiki/File:Pl%C3%A0nol_Ajuntament_de_Sueca._Vicent_Gasc%C3%B3_1756.jpg) | Enralca | CC BY-SA 4.0 |
+| [Sueca - Plaça de Sant Pere, Ayuntamiento 1.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Pla%C3%A7a_de_Sant_Pere,_Ayuntamiento_1.jpg) | Zarateman | CC0 |
+| [Sueca - Plaça de Sant Pere, Ayuntamiento 2.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Pla%C3%A7a_de_Sant_Pere,_Ayuntamiento_2.jpg) | Zarateman | CC0 |
+| [Sueca - Plaça de Sant Pere, Ayuntamiento 3.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Pla%C3%A7a_de_Sant_Pere,_Ayuntamiento_3.jpg) | Zarateman | CC0 |
+| [Sueca - Plaça de Sant Pere, Ayuntamiento 4.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Pla%C3%A7a_de_Sant_Pere,_Ayuntamiento_4.jpg) | Zarateman | CC0 |
+| [Sueca Q17.JPG](https://commons.wikimedia.org/wiki/File:Sueca_Q17.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Sueca Q20.JPG](https://commons.wikimedia.org/wiki/File:Sueca_Q20.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Sueca Q26.JPG](https://commons.wikimedia.org/wiki/File:Sueca_Q26.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Sueca Q27.JPG](https://commons.wikimedia.org/wiki/File:Sueca_Q27.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Ateneo Suecano dels Socors 21.jpg](https://commons.wikimedia.org/wiki/File:Ateneo_Suecano_dels_Socors_21.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Els Porxets.jpg](https://commons.wikimedia.org/wiki/File:Els_Porxets.jpg) | Ximo Torres | CC0 |
+| [Els Porxets (Sueca).JPG](https://commons.wikimedia.org/wiki/File:Els_Porxets_(Sueca).JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Els Porxets (Sueca, País Valencià).jpg](https://commons.wikimedia.org/wiki/File:Els_Porxets_(Sueca,_Pa%C3%ADs_Valenci%C3%A0).jpg) | Vicenç Salvador Torres Guerola | CC BY-SA 3.0 |
+| [Els Porxets Sueca.jpg](https://commons.wikimedia.org/wiki/File:Els_Porxets_Sueca.jpg) | Enralca | CC BY-SA 3.0 |
+| [Els porxets de Sueca.JPG](https://commons.wikimedia.org/wiki/File:Els_porxets_de_Sueca.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Fanal i arc dels porxets, Sueca.JPG](https://commons.wikimedia.org/wiki/File:Fanal_i_arc_dels_porxets,_Sueca.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Galeria dels porxets de Sueca.JPG](https://commons.wikimedia.org/wiki/File:Galeria_dels_porxets_de_Sueca.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Imágenes de Sueca del Wiki Takes 02.jpg](https://commons.wikimedia.org/wiki/File:Im%C3%A1genes_de_Sueca_del_Wiki_Takes_02.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Imágenes de Sueca del Wiki Takes 14.jpg](https://commons.wikimedia.org/wiki/File:Im%C3%A1genes_de_Sueca_del_Wiki_Takes_14.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Panell informatiu dels porxets de Sueca.JPG](https://commons.wikimedia.org/wiki/File:Panell_informatiu_dels_porxets_de_Sueca.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Placa del carrer de València i del cantó de l'argolla, porxets de Sueca.JPG](https://commons.wikimedia.org/wiki/File:Placa_del_carrer_de_Val%C3%A8ncia_i_del_cant%C3%B3_de_l%27argolla,_porxets_de_Sueca.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Porxets.jpg](https://commons.wikimedia.org/wiki/File:Porxets.jpg) | Hector Gimeno | CC BY-SA 4.0 |
+| [Porxets de Sueca, arc i pilars.JPG](https://commons.wikimedia.org/wiki/File:Porxets_de_Sueca,_arc_i_pilars.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Sueca, els porxets.JPG](https://commons.wikimedia.org/wiki/File:Sueca,_els_porxets.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Sueca, galeria dels porxets.JPG](https://commons.wikimedia.org/wiki/File:Sueca,_galeria_dels_porxets.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Sueca - Els Porxets 1.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Els_Porxets_1.jpg) | Zarateman | CC0 |
+| [Sueca - Els Porxets 2.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Els_Porxets_2.jpg) | Zarateman | CC0 |
+| [Sueca - Els Porxets 3.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Els_Porxets_3.jpg) | Zarateman | CC0 |
+| [Sueca Q15.JPG](https://commons.wikimedia.org/wiki/File:Sueca_Q15.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Sueca Q16.JPG](https://commons.wikimedia.org/wiki/File:Sueca_Q16.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Sueca Q 29.JPG](https://commons.wikimedia.org/wiki/File:Sueca_Q_29.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Sueca Q 30.JPG](https://commons.wikimedia.org/wiki/File:Sueca_Q_30.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Sueca Q 33.JPG](https://commons.wikimedia.org/wiki/File:Sueca_Q_33.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Sueca Q 40.JPG](https://commons.wikimedia.org/wiki/File:Sueca_Q_40.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [AteneoSueca02.jpg](https://commons.wikimedia.org/wiki/File:AteneoSueca02.jpg) | No machine-readable author provided. Pelayo2 assumed (based  | CC BY-SA 3.0 |
+| [Ateneu Suecà del Socors.jpg](https://commons.wikimedia.org/wiki/File:Ateneu_Suec%C3%A0_del_Socors.jpg) | Ximo Torres | CC BY-SA 2.0 |
+| [Ateneu Suecà del Socors 01.jpg](https://commons.wikimedia.org/wiki/File:Ateneu_Suec%C3%A0_del_Socors_01.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Ateneu Suecà del Socors 02.jpg](https://commons.wikimedia.org/wiki/File:Ateneu_Suec%C3%A0_del_Socors_02.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Ateneu Suecà del Socors 03.jpg](https://commons.wikimedia.org/wiki/File:Ateneu_Suec%C3%A0_del_Socors_03.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Ateneu Suecà del Socors 24.jpg](https://commons.wikimedia.org/wiki/File:Ateneu_Suec%C3%A0_del_Socors_24.jpg) | Millars | CC BY-SA 4.0 |
+| [Ateneu Suecà del Socors 25.jpg](https://commons.wikimedia.org/wiki/File:Ateneu_Suec%C3%A0_del_Socors_25.jpg) | Millars | CC BY-SA 4.0 |
+| [Ateneu Suecà del socors1.jpg](https://commons.wikimedia.org/wiki/File:Ateneu_Suec%C3%A0_del_socors1.jpg) | Hector Gimeno | CC BY-SA 4.0 |
+| [Ateneu suecà dels socors2.jpg](https://commons.wikimedia.org/wiki/File:Ateneu_suec%C3%A0_dels_socors2.jpg) | Hector Gimeno | CC BY-SA 4.0 |
+| [Capitell de la façana de l'ateneu Suecà del Socors.JPG](https://commons.wikimedia.org/wiki/File:Capitell_de_la_fa%C3%A7ana_de_l%27ateneu_Suec%C3%A0_del_Socors.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Cartel en la fachada de La Agricultura, Sueca.jpg](https://commons.wikimedia.org/wiki/File:Cartel_en_la_fachada_de_La_Agricultura,_Sueca.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Detall de la façana de l'Ateneu Suecà del Socors.jpg](https://commons.wikimedia.org/wiki/File:Detall_de_la_fa%C3%A7ana_de_l%27Ateneu_Suec%C3%A0_del_Socors.jpg) | Joanbanjo | CC BY-SA 4.0 |
+| [Edificios del Wiki takes Sueca 26.jpg](https://commons.wikimedia.org/wiki/File:Edificios_del_Wiki_takes_Sueca_26.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Edificios del Wiki takes Sueca 27.jpg](https://commons.wikimedia.org/wiki/File:Edificios_del_Wiki_takes_Sueca_27.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Edificios del Wiki takes Sueca 30.jpg](https://commons.wikimedia.org/wiki/File:Edificios_del_Wiki_takes_Sueca_30.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Façana de l'Ateneu Suecà del Socors.jpg](https://commons.wikimedia.org/wiki/File:Fa%C3%A7ana_de_l%27Ateneu_Suec%C3%A0_del_Socors.jpg) | Joanbanjo | CC BY-SA 4.0 |
+| [Sueca, Ateneu Suecà del Socors.jpg](https://commons.wikimedia.org/wiki/File:Sueca,_Ateneu_Suec%C3%A0_del_Socors.jpg) | Joanbanjo | CC BY-SA 4.0 |
+| [Sueca - Ateneu Suecà del Socors 01.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Ateneu_Suec%C3%A0_del_Socors_01.jpg) | Zarateman | CC0 |
+| [Sueca - Ateneu Suecà del Socors 02.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Ateneu_Suec%C3%A0_del_Socors_02.jpg) | Zarateman | CC0 |
+| [Sueca - Ateneu Suecà del Socors 03.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Ateneu_Suec%C3%A0_del_Socors_03.jpg) | Zarateman | CC0 |
+| [Sueca - Ateneu Suecà del Socors 04.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Ateneu_Suec%C3%A0_del_Socors_04.jpg) | Zarateman | CC0 |
+| [Sueca Q 36.JPG](https://commons.wikimedia.org/wiki/File:Sueca_Q_36.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Sueca Q 38.JPG](https://commons.wikimedia.org/wiki/File:Sueca_Q_38.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Sueca Q 41.JPG](https://commons.wikimedia.org/wiki/File:Sueca_Q_41.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Sueca Q 47.JPG](https://commons.wikimedia.org/wiki/File:Sueca_Q_47.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Campanar de l'església de sant Pere de Sueca.JPG](https://commons.wikimedia.org/wiki/File:Campanar_de_l%27esgl%C3%A9sia_de_sant_Pere_de_Sueca.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Campanar i cúpules, església de sant Pere de Sueca.JPG](https://commons.wikimedia.org/wiki/File:Campanar_i_c%C3%BApules,_esgl%C3%A9sia_de_sant_Pere_de_Sueca.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Columnes de la portalada de l'església de sant Pere, Sueca.JPG](https://commons.wikimedia.org/wiki/File:Columnes_de_la_portalada_de_l%27esgl%C3%A9sia_de_sant_Pere,_Sueca.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Esglesia de Sant Pere1.jpg](https://commons.wikimedia.org/wiki/File:Esglesia_de_Sant_Pere1.jpg) | Hector Gimeno | CC BY-SA 4.0 |
+| [Esglesia de Sant Pere2.jpg](https://commons.wikimedia.org/wiki/File:Esglesia_de_Sant_Pere2.jpg) | Hector Gimeno | CC BY-SA 4.0 |
+| [Esglesia de Sant Pere3.jpg](https://commons.wikimedia.org/wiki/File:Esglesia_de_Sant_Pere3.jpg) | Hector Gimeno | CC BY-SA 4.0 |
+| [Interior de la Societat Recreativa l'Agricultura, Sueca.JPG](https://commons.wikimedia.org/wiki/File:Interior_de_la_Societat_Recreativa_l%27Agricultura,_Sueca.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Panell informatiu de la seu de la Societat Recreativa l'Agricultura, Sueca.JPG](https://commons.wikimedia.org/wiki/File:Panell_informatiu_de_la_seu_de_la_Societat_Recreativa_l%27Agricultura,_Sueca.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Sede de la Sociedad Recreativa la Agricultura 01.jpg](https://commons.wikimedia.org/wiki/File:Sede_de_la_Sociedad_Recreativa_la_Agricultura_01.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Sede de la Sociedad Recreativa la Agricultura 02.jpg](https://commons.wikimedia.org/wiki/File:Sede_de_la_Sociedad_Recreativa_la_Agricultura_02.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Seu de la Sociedad Recreativa la Agricultura 01.jpg](https://commons.wikimedia.org/wiki/File:Seu_de_la_Sociedad_Recreativa_la_Agricultura_01.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Seu de la Sociedad Recreativa la Agricultura 02.jpg](https://commons.wikimedia.org/wiki/File:Seu_de_la_Sociedad_Recreativa_la_Agricultura_02.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Seu de la Sociedad Recreativa la Agricultura 03.jpg](https://commons.wikimedia.org/wiki/File:Seu_de_la_Sociedad_Recreativa_la_Agricultura_03.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Seu de la Sociedad Recreativa la Agricultura 04.jpg](https://commons.wikimedia.org/wiki/File:Seu_de_la_Sociedad_Recreativa_la_Agricultura_04.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Seu de la Societat Recreativa l'Agricultura.jpg](https://commons.wikimedia.org/wiki/File:Seu_de_la_Societat_Recreativa_l%27Agricultura.jpg) | Millars | CC BY-SA 4.0 |
+| [Seu de la Societat Recreativa l'Agricultura de Sueca, lateral.JPG](https://commons.wikimedia.org/wiki/File:Seu_de_la_Societat_Recreativa_l%27Agricultura_de_Sueca,_lateral.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Seu de la Societat Recreativa l'Agricultura de Sueca, pilar.JPG](https://commons.wikimedia.org/wiki/File:Seu_de_la_Societat_Recreativa_l%27Agricultura_de_Sueca,_pilar.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Seu de la Societat Recreativa l'Agricultura de sueca, interior.JPG](https://commons.wikimedia.org/wiki/File:Seu_de_la_Societat_Recreativa_l%27Agricultura_de_sueca,_interior.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Sostre de la seu de la societat recreativa l'Agricultura, Sueca.JPG](https://commons.wikimedia.org/wiki/File:Sostre_de_la_seu_de_la_societat_recreativa_l%27Agricultura,_Sueca.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Sueca, interior de la societat recreativa l'Agricultura.JPG](https://commons.wikimedia.org/wiki/File:Sueca,_interior_de_la_societat_recreativa_l%27Agricultura.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Sueca - Societat Recreativa l'Agricultura.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Societat_Recreativa_l%27Agricultura.jpg) | Zarateman | CC0 |
+| [Sueca Q11.JPG](https://commons.wikimedia.org/wiki/File:Sueca_Q11.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Sueca Q19.JPG](https://commons.wikimedia.org/wiki/File:Sueca_Q19.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Sueca Q25.JPG](https://commons.wikimedia.org/wiki/File:Sueca_Q25.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Sueca Q28.JPG](https://commons.wikimedia.org/wiki/File:Sueca_Q28.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Església de Sant Pere, Sueca 01.jpg](https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_de_Sant_Pere,_Sueca_01.jpg) | Dorieo | CC BY-SA 3.0 |
+| [Església de Sant Pere (Sueca) 01.jpg](https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_de_Sant_Pere_(Sueca)_01.jpg) | Millars | CC BY-SA 4.0 |
+| [Església de Sant Pere (Sueca) 03.jpg](https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_de_Sant_Pere_(Sueca)_03.jpg) | Millars | CC BY-SA 4.0 |
+| [Església de Sant Pere (Sueca) 04.jpg](https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_de_Sant_Pere_(Sueca)_04.jpg) | Millars | CC BY-SA 4.0 |
+| [Església de sant Pere de Sueca, capitells i entaulament de la façana.JPG](https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_de_sant_Pere_de_Sueca,_capitells_i_entaulament_de_la_fa%C3%A7ana.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Façana de l'església de sant Pere de Sueca.jpg](https://commons.wikimedia.org/wiki/File:Fa%C3%A7ana_de_l%27esgl%C3%A9sia_de_sant_Pere_de_Sueca.jpg) | Joanbanjo | CC BY-SA 4.0 |
+| [IglSanPedro01.jpg](https://commons.wikimedia.org/wiki/File:IglSanPedro01.jpg) | No machine-readable author provided. Pelayo2 assumed (based  | CC BY-SA 3.0 |
+| [IglSanPedro02.JPG](https://commons.wikimedia.org/wiki/File:IglSanPedro02.JPG) | ? | CC BY-SA 3.0 |
+| [Iglesia de Sant Pere de Sueca.jpg](https://commons.wikimedia.org/wiki/File:Iglesia_de_Sant_Pere_de_Sueca.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Sueca - Iglesia de Sant Pere Apòstol 01.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Iglesia_de_Sant_Pere_Ap%C3%B2stol_01.jpg) | Zarateman | CC0 |
+| [Sueca - Iglesia de Sant Pere Apòstol 02.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Iglesia_de_Sant_Pere_Ap%C3%B2stol_02.jpg) | Zarateman | CC0 |
+| [Sueca - Iglesia de Sant Pere Apòstol 03.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Iglesia_de_Sant_Pere_Ap%C3%B2stol_03.jpg) | Zarateman | CC0 |
+| [Sueca - Iglesia de Sant Pere Apòstol 04.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Iglesia_de_Sant_Pere_Ap%C3%B2stol_04.jpg) | Zarateman | CC0 |
+| [Sueca - Iglesia de Sant Pere Apòstol 05.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Iglesia_de_Sant_Pere_Ap%C3%B2stol_05.jpg) | Zarateman | CC0 |
+| [Sueca - Iglesia de Sant Pere Apòstol 06.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Iglesia_de_Sant_Pere_Ap%C3%B2stol_06.jpg) | Zarateman | CC0 |
+| [Sueca - Iglesia de Sant Pere Apòstol 07.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Iglesia_de_Sant_Pere_Ap%C3%B2stol_07.jpg) | Zarateman | CC0 |
+| [Sueca - Iglesia de Sant Pere Apòstol 08.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Iglesia_de_Sant_Pere_Ap%C3%B2stol_08.jpg) | Zarateman | CC0 |
+| [Sueca - Iglesia de Sant Pere Apòstol 09.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Iglesia_de_Sant_Pere_Ap%C3%B2stol_09.jpg) | Zarateman | CC0 |
+| [Sueca 25.JPG](https://commons.wikimedia.org/wiki/File:Sueca_25.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Sueca 26.JPG](https://commons.wikimedia.org/wiki/File:Sueca_26.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Sueca 27.JPG](https://commons.wikimedia.org/wiki/File:Sueca_27.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Sueca 30.JPG](https://commons.wikimedia.org/wiki/File:Sueca_30.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Sueca Q13.JPG](https://commons.wikimedia.org/wiki/File:Sueca_Q13.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Sueca Q18.JPG](https://commons.wikimedia.org/wiki/File:Sueca_Q18.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Sueca Q23.JPG](https://commons.wikimedia.org/wiki/File:Sueca_Q23.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Calle Valencia 6-8 Sueca.11JPG 01.jpg](https://commons.wikimedia.org/wiki/File:Calle_Valencia_6-8_Sueca.11JPG_01.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Calle Valencia 6-8 Sueca.11JPG 02.jpg](https://commons.wikimedia.org/wiki/File:Calle_Valencia_6-8_Sueca.11JPG_02.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Calle Valencia 6-8 Sueca.11JPG 03.jpg](https://commons.wikimedia.org/wiki/File:Calle_Valencia_6-8_Sueca.11JPG_03.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Carrer Valencia nº6.jpg](https://commons.wikimedia.org/wiki/File:Carrer_Valencia_n%C2%BA6.jpg) | Hector Gimeno | CC BY-SA 4.0 |
+| [Casa abadía.jpg](https://commons.wikimedia.org/wiki/File:Casa_abad%C3%ADa.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Casa de la Plaza de la Fonda.jpg](https://commons.wikimedia.org/wiki/File:Casa_de_la_Plaza_de_la_Fonda.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Casas de la Plaza de la Fonda.jpg](https://commons.wikimedia.org/wiki/File:Casas_de_la_Plaza_de_la_Fonda.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Imágenes de Sueca del Wiki Takes 09.jpg](https://commons.wikimedia.org/wiki/File:Im%C3%A1genes_de_Sueca_del_Wiki_Takes_09.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Imágenes de Sueca del Wiki Takes 10.jpg](https://commons.wikimedia.org/wiki/File:Im%C3%A1genes_de_Sueca_del_Wiki_Takes_10.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Imágenes de Sueca del Wiki Takes 11.jpg](https://commons.wikimedia.org/wiki/File:Im%C3%A1genes_de_Sueca_del_Wiki_Takes_11.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Sueca, campanar de l'església de sant Pere.JPG](https://commons.wikimedia.org/wiki/File:Sueca,_campanar_de_l%27esgl%C3%A9sia_de_sant_Pere.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Sueca, campanar i cúpules de l'església de sant Pere des del carrer del Mercat.JPG](https://commons.wikimedia.org/wiki/File:Sueca,_campanar_i_c%C3%BApules_de_l%27esgl%C3%A9sia_de_sant_Pere_des_del_carrer_del_Mercat.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Sueca - Plaça de Sant Pere 1.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Pla%C3%A7a_de_Sant_Pere_1.jpg) | Zarateman | CC0 |
+| [Sueca - Plaça de Sant Pere 2.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Pla%C3%A7a_de_Sant_Pere_2.jpg) | Zarateman | CC0 |
+| [Sueca - Plaça de Sant Pere 3.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Pla%C3%A7a_de_Sant_Pere_3.jpg) | Zarateman | CC0 |
+| [Sueca - Plaça de Sant Pere 4.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Pla%C3%A7a_de_Sant_Pere_4.jpg) | Zarateman | CC0 |
+| [Sueca - Plaça de Sant Pere 5.jpg](https://commons.wikimedia.org/wiki/File:Sueca_-_Pla%C3%A7a_de_Sant_Pere_5.jpg) | Zarateman | CC0 |
+| [Sueca 33.JPG](https://commons.wikimedia.org/wiki/File:Sueca_33.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Sueca 76.jpg](https://commons.wikimedia.org/wiki/File:Sueca_76.jpg) | Millars | CC BY-SA 4.0 |
+| [Sueca Q24.JPG](https://commons.wikimedia.org/wiki/File:Sueca_Q24.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Sueca Q3.JPG](https://commons.wikimedia.org/wiki/File:Sueca_Q3.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Sueca Q6.JPG](https://commons.wikimedia.org/wiki/File:Sueca_Q6.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Sueca Q8.JPG](https://commons.wikimedia.org/wiki/File:Sueca_Q8.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Torre de la façana de l'església de sant Pere, Sueca.JPG](https://commons.wikimedia.org/wiki/File:Torre_de_la_fa%C3%A7ana_de_l%27esgl%C3%A9sia_de_sant_Pere,_Sueca.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Travessera dels Cebolles, Sueca 01.jpg](https://commons.wikimedia.org/wiki/File:Travessera_dels_Cebolles,_Sueca_01.jpg) | Dorieo | CC BY-SA 3.0 |
+| [Agraïment per la participació al WikinTakes Sueca, Any Fuster.png](https://commons.wikimedia.org/wiki/File:Agra%C3%AFment_per_la_participaci%C3%B3_al_WikinTakes_Sueca,_Any_Fuster.png) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Data al passatge Vallés de Sueca.JPG](https://commons.wikimedia.org/wiki/File:Data_al_passatge_Vall%C3%A9s_de_Sueca.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Edifici del passatge Vallés, Sueca.JPG](https://commons.wikimedia.org/wiki/File:Edifici_del_passatge_Vall%C3%A9s,_Sueca.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Edificio del Ayuntamiento Sueca.jpg](https://commons.wikimedia.org/wiki/File:Edificio_del_Ayuntamiento_Sueca.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Entrada al passatge Vallés de Sueca.JPG](https://commons.wikimedia.org/wiki/File:Entrada_al_passatge_Vall%C3%A9s_de_Sueca.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Imágenes de Sueca del Wiki Takes 08.jpg](https://commons.wikimedia.org/wiki/File:Im%C3%A1genes_de_Sueca_del_Wiki_Takes_08.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Objectius WTSueca 2022 Ciutat.png](https://commons.wikimedia.org/wiki/File:Objectius_WTSueca_2022_Ciutat.png) | B25es | CC BY-SA 4.0 |
+| [Objectius de WTSueca 2022.png](https://commons.wikimedia.org/wiki/File:Objectius_de_WTSueca_2022.png) | B25es | CC BY-SA 4.0 |
+| [Objectius de WTSueca 2022 Costa i marjal.png](https://commons.wikimedia.org/wiki/File:Objectius_de_WTSueca_2022_Costa_i_marjal.png) | B25es | CC BY-SA 4.0 |
+| [Pasaje Vallés 01.jpg](https://commons.wikimedia.org/wiki/File:Pasaje_Vall%C3%A9s_01.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Pasaje Vallés 02.jpg](https://commons.wikimedia.org/wiki/File:Pasaje_Vall%C3%A9s_02.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [PassatgeValles01.jpg](https://commons.wikimedia.org/wiki/File:PassatgeValles01.jpg) | Bfuster | CC BY-SA 4.0 |
+| [PassatgeValles02.jpg](https://commons.wikimedia.org/wiki/File:PassatgeValles02.jpg) | Bfuster | CC BY-SA 4.0 |
+| [Passatge Vallés de Sueca, interior.JPG](https://commons.wikimedia.org/wiki/File:Passatge_Vall%C3%A9s_de_Sueca,_interior.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Passatge Vallés de Sueca.JPG](https://commons.wikimedia.org/wiki/File:Passatge_Vall%C3%A9s_de_Sueca.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [PlazaAytoSueca.jpg](https://commons.wikimedia.org/wiki/File:PlazaAytoSueca.jpg) | No machine-readable author provided. Pelayo2 assumed (based  | CC BY-SA 3.0 |
+| [Plaça del Ajuntament Sueca.jpg](https://commons.wikimedia.org/wiki/File:Pla%C3%A7a_del_Ajuntament_Sueca.jpg) | Sueca Turisme | CC BY-SA 4.0 |
+| [Sueca, aparador d'una joieria al passatge Vallés.JPG](https://commons.wikimedia.org/wiki/File:Sueca,_aparador_d%27una_joieria_al_passatge_Vall%C3%A9s.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Sueca, passatge Vallés.JPG](https://commons.wikimedia.org/wiki/File:Sueca,_passatge_Vall%C3%A9s.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [Sueca 50.JPG](https://commons.wikimedia.org/wiki/File:Sueca_50.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Sueca 51.JPG](https://commons.wikimedia.org/wiki/File:Sueca_51.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Sueca Q 37.JPG](https://commons.wikimedia.org/wiki/File:Sueca_Q_37.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Sueca Q 46.JPG](https://commons.wikimedia.org/wiki/File:Sueca_Q_46.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Sueca Q 48.JPG](https://commons.wikimedia.org/wiki/File:Sueca_Q_48.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [WikiTakesSueca20221126 14.jpg](https://commons.wikimedia.org/wiki/File:WikiTakesSueca20221126_14.jpg) | Bfuster | CC BY-SA 4.0 |
+| [Adoquines en Sueca.jpg](https://commons.wikimedia.org/wiki/File:Adoquines_en_Sueca.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Café Granell.jpg](https://commons.wikimedia.org/wiki/File:Caf%C3%A9_Granell.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Carrer de Sueca.jpg](https://commons.wikimedia.org/wiki/File:Carrer_de_Sueca.jpg) | Francesc Fort | CC BY-SA 4.0 |
+| [Diversas fotos de Sueca 01.jpg](https://commons.wikimedia.org/wiki/File:Diversas_fotos_de_Sueca_01.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Edificio de Sueca.jpg](https://commons.wikimedia.org/wiki/File:Edificio_de_Sueca.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Francesc de P. Burguera.jpg](https://commons.wikimedia.org/wiki/File:Francesc_de_P._Burguera.jpg) | Llapissera | CC BY-SA 4.0 |
+| [Interior d'una farmàcia a Sueca.JPG](https://commons.wikimedia.org/wiki/File:Interior_d%27una_farm%C3%A0cia_a_Sueca.JPG) | Joanbanjo | CC BY-SA 4.0 |
+| [MIM Sueca .jpg](https://commons.wikimedia.org/wiki/File:MIM_Sueca_.jpg) | Xavier Roig López | CC BY-SA 4.0 |
+| [MIM Sueca 2018.jpg](https://commons.wikimedia.org/wiki/File:MIM_Sueca_2018.jpg) | Xavier Roig López | CC BY-SA 4.0 |
+| [Masclets a punt d'esclatar.jpg](https://commons.wikimedia.org/wiki/File:Masclets_a_punt_d%27esclatar.jpg) | Acci0n from Sueca | CC BY 2.0 |
+| [Merceria la Moda a Sueca.jpg](https://commons.wikimedia.org/wiki/File:Merceria_la_Moda_a_Sueca.jpg) | Millars | CC BY-SA 4.0 |
+| [Plaça de Sant Pere, 6 - Sueca.jpg](https://commons.wikimedia.org/wiki/File:Pla%C3%A7a_de_Sant_Pere,_6_-_Sueca.jpg) | Millars | CC BY-SA 4.0 |
+| [Ruta del Modernisme de Sueca.jpg](https://commons.wikimedia.org/wiki/File:Ruta_del_Modernisme_de_Sueca.jpg) | Millars | CC BY-SA 4.0 |
+| [Sant Cristòfol al carrer Sant Cristòfol, Sueca.jpg](https://commons.wikimedia.org/wiki/File:Sant_Crist%C3%B2fol_al_carrer_Sant_Crist%C3%B2fol,_Sueca.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Sant Cristòfol al carrer Sant Cristòfol, Sueca 896.jpg](https://commons.wikimedia.org/wiki/File:Sant_Crist%C3%B2fol_al_carrer_Sant_Crist%C3%B2fol,_Sueca_896.jpg) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Sueca 01b.jpg](https://commons.wikimedia.org/wiki/File:Sueca_01b.jpg) | Zarateman | CC0 |
+| [Sueca 04b.jpg](https://commons.wikimedia.org/wiki/File:Sueca_04b.jpg) | Zarateman | CC0 |
+| [Sueca 54.jpg](https://commons.wikimedia.org/wiki/File:Sueca_54.jpg) | Millars | CC BY-SA 4.0 |
+| [Sueca 55.jpg](https://commons.wikimedia.org/wiki/File:Sueca_55.jpg) | Millars | CC BY-SA 4.0 |
+| [Sueca 61.jpg](https://commons.wikimedia.org/wiki/File:Sueca_61.jpg) | Millars | CC BY-SA 4.0 |
+| [Sueca 63.jpg](https://commons.wikimedia.org/wiki/File:Sueca_63.jpg) | Millars | CC BY-SA 4.0 |
+| [Sueca 64.jpg](https://commons.wikimedia.org/wiki/File:Sueca_64.jpg) | Millars | CC BY-SA 4.0 |
+| [Sueca MMXXVI.jpg](https://commons.wikimedia.org/wiki/File:Sueca_MMXXVI.jpg) | Francesc Fort | CC BY-SA 4.0 |
+| [Sueca Q14.JPG](https://commons.wikimedia.org/wiki/File:Sueca_Q14.JPG) | 19Tarrestnom65 | CC BY-SA 4.0 |
+| [Volta a peu - Sueca.jpg](https://commons.wikimedia.org/wiki/File:Volta_a_peu_-_Sueca.jpg) | Millars | CC BY-SA 4.0 |
+| [Sueca 66.jpg](https://commons.wikimedia.org/wiki/File:Sueca_66.jpg) | Millars | CC BY-SA 4.0 |
+| [Sueca 67.jpg](https://commons.wikimedia.org/wiki/File:Sueca_67.jpg) | Millars | CC BY-SA 4.0 |
+| [Sueca 68.jpg](https://commons.wikimedia.org/wiki/File:Sueca_68.jpg) | Millars | CC BY-SA 4.0 |
+| [Sueca 71.jpg](https://commons.wikimedia.org/wiki/File:Sueca_71.jpg) | Millars | CC BY-SA 4.0 |
+| [Sueca 72.jpg](https://commons.wikimedia.org/wiki/File:Sueca_72.jpg) | Millars | CC BY-SA 4.0 |
+| [Sueca 74.jpg](https://commons.wikimedia.org/wiki/File:Sueca_74.jpg) | Millars | CC BY-SA 4.0 |
+| [Sueca 75.jpg](https://commons.wikimedia.org/wiki/File:Sueca_75.jpg) | Millars | CC BY-SA 4.0 |
