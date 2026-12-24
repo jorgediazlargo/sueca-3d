@@ -115,3 +115,5 @@ if 'coche' in ver:
 if 'cavall' in ver:
     h=uno(h,'5 km corriendo, o un salto desde «Ir a».','5 km corriendo, o en coche. También por el Camí del Cavall hasta la Muntanyeta dels Sants. O un salto desde «Ir a».')
 open(os.path.join(W,'index.html'),'w').write(h); print(ver)
+# el cielo, la oclusión y la versión del Mareny (PR 11): siempre después, porque aquí se parte de la app original
+subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'cielo-mareny.py'),W],check=True)
