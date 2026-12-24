@@ -67,9 +67,10 @@ function crea({M,es,J,movil}){
   const cruza=(E,s,a,b,z)=>S(pun(E,s,a,0),pun(E,s,b,0),z===undefined?[-1.2,.75]:[z-1,z+1.2]);
 
   // ================= Ronda de Joan Fuster
-  const A=nuevo(),HP=.8,EP=.32; // pretil: alto y grueso
+  const A=nuevo(),PL=nuevo(),HP=.8,EP=.32; // pretil: alto y grueso
   const eL=s=>jL(s)-EP,eR=s=>jR(s)+EP,crece=s=>HP*min(1,max(.02,(s-J0)/7),max(.02,(J1-s)/7));
-  const calzada=(a,b)=>barrido(A,JF,a,b,s=>{const z=jz(s)+.02,l=jL(s),r=jR(s),c=(l+r)/2;return[[r,z],[c,z],[l,z]]},[[1,.05,3.5],[1,3.5,.05],null],{tapas:0});
+  // PL: lo que se pisa, en malla aparte que no da sombra (en el móvil se la daba a sí misma, a rayas)
+  const calzada=(a,b)=>barrido(PL,JF,a,b,s=>{const z=jz(s)+.02,l=jL(s),r=jR(s),c=(l+r)/2;return[[r,z],[c,z],[l,z]]},[[1,.05,3.5],[1,3.5,.05],null],{tapas:0});
   calzada(J0,J1);
   const pretil=(a,b,lado)=>{const f=lado<0?s=>[jL(s)-EP,jL(s)]:s=>[jR(s),jR(s)+EP];barrido(A,JF,a,b,s=>{const[x,y]=f(s),z=jz(s),h=z+crece(s);return[[x,z-.05],[y,z-.05],[y-(lado<0?.06:0),h],[x+(lado<0?0:.06),h]]},[null,2,2,2]);
     // pasamanos de tubo encima
@@ -97,10 +98,11 @@ function crea({M,es,J,movil}){
   // pilas: dos fustes y un dintel. Quedan fuera de la avenida (s 176-187) y de las vías (s 194-213)
   for(const[s]of PJ){const z=jz(s)-CAN,q=JF.en(s),c=-.2;for(const o of[c-1.75,c+1.75])pila(A,JF,s,o,z-.55);cajon(A,q.x+q.v*c,q.y-q.u*c,q.u,q.v,1.05,5,B0+z-.6,B0+z+.02)}
   // --- peatones. Andén sobre el tablero y rampa de subida del sur, pegada a él
-  const losaP=(a,b,o0,o1,z,sol)=>{barrido(A,JF,a,b,s=>{const h=z(s),g=sol(s)?h+.3:.3;return[[o0,h-g],[o1,h-g],[o1,h],[o0,h]]},[2,2,2,2])};
+  const plano=(a,b,o0,o1,z)=>barrido(PL,JF,a,b,s=>{const h=z(s);return[[o1,h],[o0,h]]},[2,null],{tapas:0});
+  const losaP=(a,b,o0,o1,z,sol)=>{barrido(A,JF,a,b,s=>{const h=z(s),g=sol(s)?h+.3:.3;return[[o0,h-g],[o1,h-g],[o1,h],[o0,h]]},[2,2,null,2]);plano(a,b,o0,o1,z)};
   const hueco=()=>false,macizo=()=>true,cot=2.3; // por debajo de 2,3 m la rampa va maciza
   losaP(SA,SB,ZF,WI+.1,()=>ZS,hueco);losaP(SB,SD,WF,WI+.1,zAnd,hueco);
-  barrido(A,JF,SD,NB,s=>{const h=zAnd(s);return[[WF,jz(s)-.02],[WI+.1,jz(s)-.02],[WI+.1,h],[WF,h]]},[null,2,2,2]);
+  barrido(A,JF,SD,NB,s=>{const h=zAnd(s);return[[WF,jz(s)-.02],[WI+.1,jz(s)-.02],[WI+.1,h],[WF,h]]},[null,2,null,2]);plano(SD,NB,WF,WI+.1,zAnd);
   const sS=SB+(SD-SB)*(1-cot/ZS),sN=NC+(NA-NC)*cot/zNor;
   losaP(SB,sS,ZF,WF-.02,zRS,hueco);losaP(sS,SD,ZF,WF-.02,zRS,macizo);
   losaP(NA,NB,ZF,WF,()=>zNor,hueco);losaP(sN,NA,ZF,WF-.02,zRN,hueco);losaP(NC,sN,ZF,WF-.02,zRN,macizo);
@@ -119,7 +121,7 @@ function crea({M,es,J,movil}){
 
   // ================= camino del norte
   const D=nuevo(),cPas=PASO;
-  barrido(D,CM,C0,C1,s=>{const z=cz(s)+.02;return[[CW,z],[0,z],[-CW,z]]},[[1,-.25,2.35],[1,2.35,-.25],null],{tapas:0});
+  barrido(PL,CM,C0,C1,s=>{const z=cz(s)+.02;return[[CW,z],[0,z],[-CW,z]]},[[1,-.25,2.35],[1,2.35,-.25],null],{tapas:0});
   for(const[a,b,t]of[[C0,CA,2],[CB,C1,1]])barrido(D,CM,a,b,s=>{const z=cz(s),w=PEN*z;return[[-CW-w-.02,-.1],[CW+w+.02,-.1],[CW,z],[-CW,z]]},[null,0,null,0],{tapas:t});
   barrido(D,CM,CA,CB,s=>{const z=cz(s);return[[-CW-.3,z-.32],[-1.9,z-.4],[-1.9,z-.78],[1.9,z-.78],[1.9,z-.4],[CW+.3,z-.32],[CW+.3,z],[-CW-.3,z]]},[2,2,2,2,2,2,null,2]);
   for(const g of[-1,1]){const o=g*(CW+.1);barrido(D,CM,CA-1,CB+1,s=>{const z=cz(s);return[[o-.17,z],[o+.17,z],[o+.17,z+.45],[o-.17,z+.45]]},[2,2,2,2]);barandilla(D,CM,CA-1,CB+1,c0(o),s=>cz(s)+.42,.65,movil?.5:.24);malE(D,CM,110,126,c0(o),s=>cz(s)+.45,1.7,g);
@@ -165,7 +167,7 @@ function crea({M,es,J,movil}){
   const VA=nuevo(),oV=c0(7.4);{const z=()=>abso(.02),H=1.6,a=3,b=330,n=round((b-a)/2.5);for(let i=0;i<n;i++){const s=li(a,b,i/n),t=li(a,b,(i+1)/n),q=VE.en(s),P=(x,h)=>[...pun(VE,x,7.4,z()+h),x,h];cara(MA,[P(s,.05),P(t,.05),P(t,H),P(s,H)],[q.v,-q.u,0],[[3,0]]);barra(VA,pun(VE,s,7.4,0),pun(VE,s,7.4,z()+H+.05),.03);barra(VA,pun(VE,s,7.4,z()+H),pun(VE,t,7.4,z()+H),.018)}for(let i=0;i<n;i+=2)S(pun(VE,li(a,b,i/n),7.4,0),pun(VE,li(a,b,min(n,i+2)/n),7.4,0))}
   malla(VA,alt.material,'ponts-valla',false);
 
-  malla(A,alt.material,'ponts-joanfuster');malla(D,alt.material,'ponts-cami');const mp=malla(PI,pin.material,'ponts-pintura',false);mp.renderOrder=2002;malla(MA,M.torsion,'ponts-malla',false);
+  malla(A,alt.material,'ponts-joanfuster');malla(PL,alt.material,'ponts-pla',false);malla(D,alt.material,'ponts-cami');const mp=malla(PI,pin.material,'ponts-pintura',false);mp.renderOrder=2002;malla(MA,M.torsion,'ponts-malla',false);
 
   // ================= el puente de la CV-500: su pila caía en mitad de las vías. Se quita y se ponen dos, una a cada lado
   {const V=[{x:-295.8,y:760.1}],F=nuevo();let quit=0;es.traverse(o=>{if(!o.isMesh||o.name!=='pueblo-altas'||o.parent===G)return;const p=o.geometry.attributes.position,k=o.geometry.attributes.kd,a=p.array;if(o.userData.sinPila)return;for(let i=0;i<p.count;i+=4){let den=true,ab=false;for(let j=0;j<4;j++){const x=a[(i+j)*3],y=-a[(i+j)*3+2],z=a[(i+j)*3+1];if(k.getX(i+j)!==2||hypot(x-V[0].x,y-V[0].y)>5.2||z>8.2){den=false;break}if(z<8.1)ab=true}if(den&&ab){for(let j=0;j<4;j++)a[(i+j)*3+1]=-3;quit++}}if(quit){p.needsUpdate=true;o.userData.sinPila=quit}});
