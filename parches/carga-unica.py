@@ -38,6 +38,11 @@ for(let [k,v] of {repr([[k,v] for k,v in ver.items() if k[0]!='#'])})try{{await 
 {n["Go"]}&&({n["Go"]}.ins=null);{n["S4"]}.fin={n["S4"]}.baj=null;
 try{{let o={{...{n["P"]}}},L=[];for(let [z,x,y,w] of mini?[]:[["sueca",430,1560,-.8],["trayecto",500,1801,-.5],["mareny",3811,4973,3.3],["mareny",4504,4892,-1.15],["muntanyeta",-668,4268,-.55]]){{{n["Em"]}(x,y,w,.06);let g=z==="sueca"?null:{n["br"]}(z)?.G;for(let G of [g,...__ex.map(e=>e.G)])G?.traverse(m=>{{if(m.isMesh&&m.frustumCulled){{m.frustumCulled=!1;L.push(m)}}}});{n["VS"]}(.016);L.forEach(m=>m.frustumCulled=!0);L=[];await new Promise(r=>setTimeout(r))}}{n["Em"]}(o.x,o.y,o.yaw,o.pit);{n["VS"]}(.016)}}catch(e){{console.error(e)}}
 {n["lh"]}="";{n["Io"]}({n["y5"]})}})(),'''.replace('\n','')
+    # 5. el mapa busca el encuadre desde arriba: si empieza bajo y hay sitios lejos (el polideportivo),
+    #    alguno queda detrás de la cámara, el ajuste diverge y no se ve nada
+    s,c=re.subn(r'=this\.ext\?\{x:([\w$]+)\.reduce\([^{}]*,d:1800\}:\{x:60,y:170,d:400\}',
+        r'=(L=>{let X=L.map(p=>p[0]),Y=L.map(p=>p[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);return{x:(x0+x1)/2,y:(y0+y1)/2,d:Math.max(400,2*Math.hypot(x1-x0,y1-y0))}})(\1)',s)
+    assert c==1,c
     # la cadena de comas previa admite `await`, porque ya está dentro de una función async
     k=f'{n["Qm"]}(""),{n["Q3"]}("#car").remove()'
     s=uno(s,k,carga+k)
