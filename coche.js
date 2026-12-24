@@ -10,13 +10,13 @@ function crea({M,J}){ // J: lo que presta el juego
     // malla de una sola copia: así el color de la pintura entra igual que en los aparcados
     for(const m of[...g.children])if(m.isMesh){const i=new T.InstancedMesh(m.geometry,m.material,1);i.setMatrixAt(0,I);i.setColorAt(0,m.name==='sombracoche'?new T.Color(1,1,1):bl);i.name=m.name;i.castShadow=false;i.receiveShadow=true;i.frustumCulled=false;i.userData.filtro=()=>true;/* el juego descarta las copias por su posición y ésta se mueve con el grupo */caja.add(i)}}
   // estado: rum es el rumbo con el criterio del juego (0 = norte, crece hacia la izquierda)
-  const A={x:0,y:0,rum:0,v:0,z:0,cab:0,ala:0,vol:0,hay:false};let on=false,quieto=9,ant=0,camD=6.2,son=null,choque=0,obs=null;
+  const A={x:0,y:0,niv:0,rum:0,v:0,z:0,cab:0,ala:0,vol:0,hay:false};let on=false,quieto=9,ant=0,camD=6.2,son=null,choque=0,obs=null;
   const adel=()=>[-Math.sin(A.rum),Math.cos(A.rum)];
   // --- choques: tres círculos a lo largo del coche contra paredes, objetos y el límite de lo pisable
   const lista=(m,x,y)=>m.get(Math.floor(x/LAR)*4096+Math.floor(y/LAR));
   function empuja(x,y){let ex=0,ey=0;const vis=new Set;for(const[ox,oy]of[[0,0],[RAD,0],[-RAD,0],[0,RAD],[0,-RAD]]){
-      for(const s of lista(J.segs,x+ox,y+oy)||[]){if(vis.has(s))continue;vis.add(s);const u=s[2]-s[0],v=s[3]-s[1],t=lim(0,1,((x-s[0])*u+(y-s[1])*v)/(u*u+v*v||1)),a=x-s[0]-u*t,b=y-s[1]-v*t,d=Math.hypot(a,b);if(d<RAD&&d>1e-6){const k=(RAD-d)/d;if(Math.abs(a*k)>Math.abs(ex))ex=a*k;if(Math.abs(b*k)>Math.abs(ey))ey=b*k}}
-      for(const c of lista(J.circ,x+ox,y+oy)||[]){if(vis.has(c)||c===obs)continue;vis.add(c);const a=x-c[0],b=y-c[1],d=Math.hypot(a,b),r=c[2]+RAD-.06;if(d<r&&d>1e-6){const k=(r-d)/d;if(Math.abs(a*k)>Math.abs(ex))ex=a*k;if(Math.abs(b*k)>Math.abs(ey))ey=b*k}}}
+      for(const s of lista(J.segs,x+ox,y+oy)||[]){if(vis.has(s)||J.salta(s,A.niv))continue;vis.add(s);const u=s[2]-s[0],v=s[3]-s[1],t=lim(0,1,((x-s[0])*u+(y-s[1])*v)/(u*u+v*v||1)),a=x-s[0]-u*t,b=y-s[1]-v*t,d=Math.hypot(a,b);if(d<RAD&&d>1e-6){const k=(RAD-d)/d;if(Math.abs(a*k)>Math.abs(ex))ex=a*k;if(Math.abs(b*k)>Math.abs(ey))ey=b*k}}
+      for(const c of lista(J.circ,x+ox,y+oy)||[]){if(vis.has(c)||c===obs||J.salta(c,A.niv))continue;vis.add(c);const a=x-c[0],b=y-c[1],d=Math.hypot(a,b),r=c[2]+RAD-.06;if(d<r&&d>1e-6){const k=(r-d)/d;if(Math.abs(a*k)>Math.abs(ex))ex=a*k;if(Math.abs(b*k)>Math.abs(ey))ey=b*k}}}
     return ex||ey?[ex,ey]:null}
   // en el borde de lo pisable (cuneta, acera de una casa) empuja hacia dentro
   function orilla(x,y){const b=J.borde(x,y);if(b<-.12)return null;const h=.45,g=J.borde(x+h,y)-J.borde(x-h,y),k=J.borde(x,y+h)-J.borde(x,y-h),l=Math.hypot(g,k);if(l<1e-4)return null;const m=Math.min(.14,b+.13);return[-g/l*m,-k/l*m]}
@@ -24,18 +24,20 @@ function crea({M,J}){ // J: lo que presta el juego
   function mueve(dx,dy,dr){const x0=A.x,y0=A.y,r0=A.rum;const rum0=r0+dr;let x=x0+dx,y=y0+dy,rum=rum0,toc=0;
     for(let n=0;n<5;n++){let hay=false;const u=-Math.sin(rum),v=Math.cos(rum);for(const k of EJES){const a=x+u*k,b=y+v*k,c=orilla(a,b);if(c){x+=c[0];y+=c[1];rum+=lim(-.03,.03,(v*c[0]-u*c[1])*-k*.25);toc+=.004}const e=empuja(a,b);if(!e)continue;const l=Math.hypot(...e);if(l<.004)continue;hay=true;toc+=l;x+=e[0]*.8;y+=e[1]*.8;/* el empujón también gira el coche */rum+=lim(-.05,.05,(v*e[0]-u*e[1])*-k*.25)}if(!hay)break}
     const m0=malo(x0,y0,r0);
-    if(vale(malo(x,y,rum),m0)){A.x=x;A.y=y;A.rum=rum;return toc}
+    if(vale(malo(x,y,rum),m0)&&sube(x,y)){A.x=x;A.y=y;A.rum=rum;return toc}
     // los empujones no han servido (encajado entre dos cosas): el movimiento a secas, si no lo mete más
-    if(vale(malo(x0+dx,y0+dy,rum0),m0)){A.x=x0+dx;A.y=y0+dy;A.rum=rum0;return toc}
-    if(vale(malo(x0+dx,y0+dy,r0),m0)){A.x=x0+dx;A.y=y0+dy;return toc}
+    if(vale(malo(x0+dx,y0+dy,rum0),m0)&&sube(x0+dx,y0+dy)){A.x=x0+dx;A.y=y0+dy;A.rum=rum0;return toc}
+    if(vale(malo(x0+dx,y0+dy,r0),m0)&&sube(x0+dx,y0+dy)){A.x=x0+dx;A.y=y0+dy;return toc}
     return 9}
   // cuánto invade: metros fuera de lo pisable más metros dentro de paredes y objetos, en el peor de los tres círculos
   const malo=(x,y,rum)=>{const u=-Math.sin(rum),v=Math.cos(rum);let m=0;for(const k of EJES){const a=x+u*k,b=y+v*k,e=empuja(a,b);m=Math.max(m,Math.max(0,Math.min(2,J.borde(a,b)))*.5+(e?Math.hypot(...e):0))}return m};
   const vale=(m,m0)=>m<.25||m<m0+1e-4&&m0<1.5;
+  // a qué altura queda en (x,y) viniendo de la que lleva; null si no se puede pasar (borde de un puente, muro de un túnel)
+  const sube=(x,y)=>{const z=J.niv(x,y,A.niv);if(z===null)return false;if(Math.abs(z)>1)for(const l of[.8,-.8])if(J.niv(x+Math.cos(A.rum)*l,y+Math.sin(A.rum)*l,z)===null)return false;A.niv=z;return true};
   const cabeAprox=(x,y,rum)=>{const u=-Math.sin(rum),v=Math.cos(rum);return EJES.every(k=>{const e=empuja(x+u*k,y+v*k);return!e||Math.hypot(...e)<.25})};
   // en el límite de lo pisable el coche resbala a lo largo en vez de clavarse
   function resbala(dx,dy){const l=Math.hypot(dx,dy);if(l<1e-5)return false;for(const a of[.12,-.12,.3,-.3,.6,-.6]){const c=Math.cos(a),s=Math.sin(a);if(mueve((dx*c-dy*s)*.8,(dx*s+dy*c)*.8,a*.35)<9)return true}return false}
-  function altura(){const u=-Math.sin(A.rum),v=Math.cos(A.rum),n=(a,b)=>J.pisa(a,b,0).y,d=n(A.x+u*1.3,A.y+v*1.3),t=n(A.x-u*1.3,A.y-v*1.3),i=n(A.x-v*.7,A.y+u*.7),r=n(A.x+v*.7,A.y-u*.7);return[(d+t+i+r)/4,Math.atan2(d-t,2.6),Math.atan2(r-i,1.4)]}
+  function altura(){const u=-Math.sin(A.rum),v=Math.cos(A.rum),n=(a,b)=>J.pisa(a,b,J.niv(a,b,A.niv)??A.niv).y,d=n(A.x+u*1.3,A.y+v*1.3),t=n(A.x-u*1.3,A.y-v*1.3),i=n(A.x-v*.7,A.y+u*.7),r=n(A.x+v*.7,A.y-u*.7);return[(d+t+i+r)/4,Math.atan2(d-t,2.6),Math.atan2(r-i,1.4)]}
   function pinta(){caja.position.set(A.x,A.z,-A.y);caja.rotation.set(0,A.rum+Math.PI/2,0,'YZX');caja.rotation.z=A.cab;caja.rotation.x=-A.ala;caja.updateMatrixWorld(true)}
   window.__cocheEst=A; // para las pruebas
   // --- botón y velocímetro
@@ -48,7 +50,7 @@ function crea({M,J}){ // J: lo que presta el juego
   addEventListener('keydown',e=>{if(e.code==='KeyF'&&!e.repeat&&man.activo&&!(e.metaKey||e.ctrlKey||e.altKey))cambia()});
   const rot=()=>{document.body.classList.toggle('conduce',on);tx.textContent=on?'Bajar':'Coche';bt.setAttribute('aria-label',on?'Bajar del coche':'Coger el coche')};
   const quita=()=>{if(!obs)return;for(const o of obs.trio)for(const L of J.circ.values()){const i=L.indexOf(o);if(i>=0)L.splice(i,1)}obs=null};
-  const deja=()=>{const[u,v]=adel(),t=[-1.3,0,1.3].map(k=>[A.x+u*k,A.y+v*k,.8]);obs={trio:t};J.anade({seg:[],circ:t})};
+  const deja=()=>{const[u,v]=adel(),t=[-1.3,0,1.3].map(k=>{const c=[A.x+u*k,A.y+v*k,.8];if(Math.abs(A.niv)>.5)c.alt=[A.niv-1.2,A.niv+1.8];return c});obs={trio:t};J.anade({seg:[],circ:t})};
   function cambia(){on?baja():sube()}
   function sube(){if(on)return true;if(J.dentro()||P.pz!=null||P.sp!=null){man.aviso('Aquí no cabe el coche');return false}
     quita();let mejor=null;
@@ -56,11 +58,11 @@ function crea({M,J}){ // J: lo que presta el juego
     if(A.hay&&Math.hypot(A.x-P.x,A.y-P.y)<5&&cabeAprox(A.x,A.y,A.rum))mejor=[A.x,A.y,A.rum];
     else busca:for(let r=0;r<=9;r+=.75)for(let k=0;k<(r?12:1);k++){const a=P.yaw+k*Math.PI/6,x=P.x-Math.sin(a)*r,y=P.y+Math.cos(a)*r;if(J.borde(x,y)>0)continue;for(let g=0;g<12;g++){const rum=P.yaw+(g%2?-1:1)*Math.ceil(g/2)*Math.PI/12;if(cabe(x,y,rum)&&cabe(x-Math.sin(rum)*2.5,y+Math.cos(rum)*2.5,rum)){mejor=[x,y,rum];break busca}}}
     if(!mejor){if(A.hay)deja();man.aviso('Aquí no cabe el coche');return false}
-    [A.x,A.y,A.rum]=mejor;A.v=A.vol=0;A.hay=on=true;[A.z,A.cab,A.ala]=altura();caja.visible=true;man.fijo&&man.fija(false);man.salto=false;quieto=9;P.x=A.x;P.y=A.y;P.yaw=A.rum;P.pit=-.06;P.z=0;ant=P.yaw;camD=6.2;rot();pinta();motor();
+    if(Math.hypot(A.x-mejor[0],A.y-mejor[1])>.01||!A.hay)A.niv=J.niv(mejor[0],mejor[1],P.z||0)??(P.z||0);[A.x,A.y,A.rum]=mejor;A.v=A.vol=0;A.hay=on=true;[A.z,A.cab,A.ala]=altura();caja.visible=true;man.fijo&&man.fija(false);man.salto=false;quieto=9;P.x=A.x;P.y=A.y;P.yaw=A.rum;P.pit=-.06;P.z=A.niv;ant=P.yaw;camD=6.2;rot();pinta();motor();
     if(!cambia.v){cambia.v=1;man.aviso(man.tactil?'Palanca: acelerar, frenar y girar':'W acelera · S frena · A y D giran · F baja')}return true}
   function baja(ya){if(!on)return;on=false;A.v=0;rot();calla();man.fijo&&man.fija(false);man.salto=false;if(ya){deja();return}const[u,v]=adel();
     for(const[l,k]of[[-1.55,0],[1.55,0],[-1.55,-1.5],[1.55,-1.5],[0,-3],[0,3]]){const x=A.x+v*l+u*k,y=A.y-u*l+v*k,e=empujaP(x,y);if(J.borde(x,y)<=0&&!e){P.x=x;P.y=y;break}}
-    P.yaw=A.rum;P.pit=0;P.z=0;deja()}
+    P.yaw=A.rum;P.pit=0;P.z=J.niv(P.x,P.y,A.niv)??A.niv;deja()}
   const empujaP=(x,y)=>(lista(J.segs,x,y)||[]).some(s=>{const u=s[2]-s[0],v=s[3]-s[1],t=lim(0,1,((x-s[0])*u+(y-s[1])*v)/(u*u+v*v||1));return Math.hypot(x-s[0]-u*t,y-s[1]-v*t)<.36})||(lista(J.circ,x,y)||[]).some(c=>Math.hypot(x-c[0],y-c[1])<c[2]+.3);
   // --- motor: dos osciladores filtrados; sube con la velocidad y cambia de marcha
   function motor(){const c=J.son.c;if(!c||!J.son.m)return;if(!son){const a=c.createOscillator(),b=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();a.type='sawtooth';b.type='triangle';f.type='lowpass';f.frequency.value=260;g.gain.value=0;a.connect(f);b.connect(f);f.connect(g);g.connect(J.son.m);a.start();b.start();son={a,b,f,g}}}
@@ -83,11 +85,11 @@ function crea({M,J}){ // J: lo que presta el juego
       const[h,c,a]=altura(),s=1-Math.exp(-t*10);A.z+=(h-A.z)*s;A.cab+=(c+lim(-.02,.02,ac*.003-fr*.018*Math.sign(A.v))-A.cab)*s;A.ala+=(a+lim(-.03,.03,A.vol*A.v*A.v*.002)-A.ala)*s;
       // la vista vuelve detrás del coche si no se toca el ratón (o el dedo) durante un momento
       const mira=Math.abs(vuelta(P.yaw-ant))>1e-4||man.mir;quieto=mira?0:quieto+t;
-      P.x=A.x;P.y=A.y;P.yaw+=dr;if(quieto>1.1&&Math.abs(A.v)>.5){P.yaw+=vuelta(A.rum-P.yaw)*(1-Math.exp(-t*2.6));P.pit+=(-.06-P.pit)*(1-Math.exp(-t*1.5))}
+      P.x=A.x;P.y=A.y;P.z=A.niv;P.yaw+=dr;if(quieto>1.1&&Math.abs(A.v)>.5){P.yaw+=vuelta(A.rum-P.yaw)*(1-Math.exp(-t*2.6));P.pit+=(-.06-P.pit)*(1-Math.exp(-t*1.5))}
       ant=P.yaw;pinta();suena(Math.abs(gas));const V=Math.round(Math.abs(A.v)*3.6);if(V!==km.v){km.v=V;km.innerHTML=V+'<small>km/h</small>'}
-      return{v:Math.hypot(A.x-x0,A.y-y0)/Math.max(t,.001),z:A.z,m:J.pisa(A.x,A.y,0).m}},
+      return{v:Math.hypot(A.x-x0,A.y-y0)/Math.max(t,.001),z:A.z,m:J.pisa(A.x,A.y,A.niv).m}},
     // cámara detrás y por encima; si hay una pared detrás, se acerca
-    camara(c,fov){const y=P.yaw,p=lim(-.9,.35,P.pit),u=-Math.sin(y),v=Math.cos(y),q=6.2+Math.min(1.6,Math.abs(A.v)*.07);let d=q;for(let s=1.6;s<=q;s+=.4){const x=A.x-u*s,w=A.y-v*s;if((lista(J.segs,x,w)||[]).some(g=>{const a=g[2]-g[0],b=g[3]-g[1],t=lim(0,1,((x-g[0])*a+(w-g[1])*b)/(a*a+b*b||1));return Math.hypot(x-g[0]-a*t,w-g[1]-b*t)<.35&&!(g[4]<1.6)})){d=Math.max(2.2,s-.5);break}}
+    camara(c,fov){const y=P.yaw,p=lim(-.9,.35,P.pit),u=-Math.sin(y),v=Math.cos(y),q=6.2+Math.min(1.6,Math.abs(A.v)*.07);let d=q;for(let s=1.6;s<=q;s+=.4){const x=A.x-u*s,w=A.y-v*s;if((lista(J.segs,x,w)||[]).some(g=>{if(J.salta(g,A.niv))return false;const a=g[2]-g[0],b=g[3]-g[1],t=lim(0,1,((x-g[0])*a+(w-g[1])*b)/(a*a+b*b||1));return Math.hypot(x-g[0]-a*t,w-g[1]-b*t)<.35&&!(g[4]<1.6)})){d=Math.max(2.2,s-.5);break}}
       camD+=(d-camD)*(d<camD?.35:.06);const el=lim(.14,1.1,.26-p*.9),r=camD;c.position.set(A.x-u*r*Math.cos(el),A.z+1.15+r*Math.sin(el),-(A.y-v*r*Math.cos(el)));c.rotation.set(-el*.62+Math.max(0,p)*.8,y,0);const f=fov+Math.min(7,Math.abs(A.v)*.28);if(Math.abs(c.fov-f)>.05){c.fov=f;c.updateProjectionMatrix()}},
   };
 }

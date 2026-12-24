@@ -1,6 +1,6 @@
-"""Carga única y piezas extra (poli.js, costuras.js, cavall.js, coche.js) sobre app.js y m/app.js compilados.
+"""Carga única y piezas extra (poli.js, costuras.js, cavall.js, tunels.js, ponts.js, coche.js; ponts.json, tramos elevados) sobre app.js y m/app.js compilados.
 Uso: python3 parche.py <carpeta de sueca-3d>. Parte siempre de la versión original (git show BASE:)."""
-import sys,subprocess,hashlib,re,os
+import sys,subprocess,hashlib,re,os,json
 W=sys.argv[1]; BASE='a0889a2'
 N={ # nombres minificados de cada versión
  'app.js':dict(pre='',zh='zh',so='so',Io='Io',es='L3',re='x5',cam='Y2',ho='ho',br='br',P='S2',qS='qS',Go='Go',S4='S4',M='vS',Qm='Qm',Q3='Q3',y5='y5',com='r2',V9='V9',w3='B3',lh='lh',f=('t','n'),IR='qh',J='jS'),
@@ -11,7 +11,7 @@ def uno(s,a,b):
 def una(s,r,f):
     s,c=re.subn(r,f,s); assert c==1,(c,r[:90]); return s
 ver={}
-for p in ('poli.js','costuras.js','cavall.js','coche.js'):
+for p in ('poli.js','costuras.js','cavall.js','tunels.js','ponts.js','coche.js'):
     ruta=os.path.join(W,p)
     if os.path.exists(ruta): ver[p[:-3]]=hashlib.md5(open(ruta,'rb').read()).hexdigest()[:8]
 for f,n in N.items():
@@ -46,6 +46,26 @@ for f,n in N.items():
         s=una(s,r'=\(([\w$]+),([\w$]+),([\w$]+)\)=>\(([\w$]+)\(so\(\1,\2\)\)\|\|\{pisa:([\w$]+)\}\)\.pisa\(\1,\2,\3\)',lambda m:f'=({m[1]},{m[2]},{m[3]})=>{{for(let e of __ex){{let p=e.alza?.({m[1]},{m[2]});if(p)return p}}return({m[4]}(so({m[1]},{m[2]}))||{{pisa:{m[5]}}}).pisa({m[1]},{m[2]},{m[3]})}}')
         # lo que hay que poner al día en cada fotograma
         s=una(s,rf'({re.escape(n["cam"])}\.updateMatrixWorld\(\);let ([\w$]+)=!!([\w$]+)\?\.enAire,[^;]*;)',lambda m:m[1]+f'for(let e of __ex)e.mira?.({{cam:{n["cam"]},zona:{n["y5"]},mun:{n["br"]}("muntanyeta"),aire:{m[2]}}});')
+    # 3bis. alturas: ir por encima o por debajo de algo. Una pieza extra puede dar `nivel(x,y,z)`: la altura a la que se queda quien
+    #       está a z y pasa a (x,y); null si no se puede pasar; undefined si ahí no manda ella. z sin definir = se aparece ahí de golpe.
+    #       Los choques con `alt`=[de,a] solo cuentan yendo a esa altura; los demás, entre -1,2 y 3 m.
+    if 'cavall' in ver:
+        s=una(s,r'let p=e\.alza\?\.\(([\w$]+),([\w$]+)\);if\(p\)return p\}return\(([\w$]+)\(so\(\1,\2\)\)\|\|\{pisa:([\w$]+)\}\)\.pisa\(\1,\2,([\w$]+)\)',
+              lambda m:m[0].replace(f'e.alza?.({m[1]},{m[2]})',f'e.alza?.({m[1]},{m[2]},{m[5]})'))
+    m=re.search(r'function ([\w$]+)\(([\w$]+)\)\{for\(let ([\w$]+)=0;\3<4;\3\+\+\)\{let [\w$]+=!1;for\(let ([\w$]+) of [\w$]+\.get\([^{]*?\|\|\[\]\)\{.*?for\(let ([\w$]+) of [\w$]+\.get\([^{]*?\|\|\[\]\)\{',s); assert m
+    v=m[0].replace(f'({m[2]}){{',f'({m[2]},Z){{',1); assert m[4]==m[5]
+    v=re.sub(r'\|\|\[\]\)\{',lambda k:k[0]+f'if(__salta({m[4]},Z))continue;',v); s=uno(s,m[0],v); choca=m[1]
+    m=re.search(rf'{re.escape(choca)}\(([\w$]+)\);let ([\w$]+)={re.escape(z)}\(\1\.x,\1\.y\);if\(\2>0&&\2>{re.escape(z)}\(([\w$]+)\.x,\3\.y\)\)\{{[\w$]+\(\);continue\}}if\(([\w$]+)\(\1\.x,\1\.y\)\|\|\3\.z\)\{{let [\w$]+=([\w$]+)\(',s); assert m
+    o,t0,Ui,Da=m[1],m[3],m[4],m[5]
+    s=uno(s,m[0],m[0].replace(f'{choca}({o});',f'{choca}({o},{t0}.z||0);').replace(f'if({Ui}(',f'let NV=__niv({o}.x,{o}.y,{t0}.z||0);if(NV===null)continue;if(NV!==void 0)({t0}.z=NV);else if({Ui}('))
+    s=una(s,rf'z:(so\(([\w$]+),([\w$]+)\)==="sueca"&&{re.escape(Ui)}\(\2,\3\)\?{re.escape(Da)}\(\2,\3\):0)',lambda m:f'z:__niv({m[2]},{m[3]})??({m[1]})')
+    s=uno(s,'var __ex=[],',f'var __ex=[],__niv=(x,y,z)=>{{for(let e of __ex){{let r=e.nivel?.(x,y,z);if(r!==void 0)return r}}}},__salta=(e,z)=>{{let r=e.alt;return r?z<r[0]||z>r[1]:z>3||z<-1.2}},__sube=(x,y,z)=>{{let r=__niv(x,y,z);if(r!==void 0)return r;if({Ui}(x,y)||z){{let c={Da}(x,y,z);return c===void 0?null:c}}return 0}},')
+    # tramos elevados nuevos, con el mismo formato que los del pueblo: [1 puente | 0 terraplén, vía de tren, nº, [x,y,z,ancho,nx,ny,talud der.,z der.,talud izq.,z izq., …]]
+    r=os.path.join(W,'parches/ponts.json')
+    if os.path.exists(r):
+        L=json.dumps(json.load(open(r))['alt'],separators=(',',':'))
+        k=re.search(r'var ([\w$]+)=\{cl:\["motorway"',s); i=s.index('};var ',s.index('no:["Autovia A-38"',k.start())); s=s[:i+2]+f'{k[1]}.alt.push(...{L});'+s[i+2:]
+    s=uno(s,'window.__sueca={get mar()','window.__sueca={ex:__ex,get mar()') # para el banco de pruebas
     # 3c. coche: mientras se conduce, él mueve al jugador y pone la cámara
     if 'coche' in ver:
         P=re.escape(n['P'])
@@ -63,7 +83,7 @@ for f,n in N.items():
         segs,circ=re.search(rf'function {re.escape(n["qS"])}\([\w$]+\)\{{.*?=([\w$]+)\.get\([\w$]+\);.*?=([\w$]+)\.get\([\w$]+\);',s).groups()
         den=re.search(r'\}\),([\w$]+)&&\(\1\.dentro=!1\);let',s)[1]
         km=re.search(r'([\w$]+)=\([\w$]+,[\w$]+,[\w$]+\)=>\{for\(let e of __ex\)\{let p=e\.alza',s)[1]
-        juego=f',J:{{P:{n["P"]},man:{man},borde:{z},pisa:{km},zona:{so},segs:{segs},circ:{circ},anade:{n["qS"]},son:{son},dentro:()=>!!{den}?.dentro}},movil:{"!0" if n["pre"] else "!1"}'
+        juego=f',J:{{P:{n["P"]},man:{man},borde:{z},pisa:{km},zona:{so},segs:{segs},circ:{circ},niv:__sube,salta:__salta,anade:{n["qS"]},son:{son},dentro:()=>!!{den}?.dentro}},movil:{"!0" if n["pre"] else "!1"}'
     else: juego=''
     # sitios nuevos en «Ir a» y en el mapa
     if 'poli' in ver:
@@ -72,7 +92,7 @@ for f,n in N.items():
     # 4. todo antes de «Empezar», y un dibujo de cada zona para dejarla ya en la gráfica
     carga=f'''await (async()=>{{{n["Qm"]}("resto");let car={n["Q3"]}("#car");car.textContent="Trayendo la carretera, el Mareny y la Muntanyeta\\u2026";
 let mini={'!!window.__minimo' if n['pre'] else 'false'};await {n["ho"]}("trayecto");if(!mini){{await {n["ho"]}("mareny");await {n["ho"]}("muntanyeta")}}
-for(let [k,v] of {repr([[k,v] for k,v in ver.items() if k[0]!='#'])})try{{await new Promise((r,e)=>{{let i=document.createElement("script");i.src=k+".js?v="+v;i.onload=r;i.onerror=()=>e(Error("no se ha podido cargar "+k));document.head.append(i)}});let x=await window["__"+k].crea({{M:{n["M"]},ani:{n["re"]}.capabilities.getMaxAnisotropy(),es:{n["es"]}{juego}}});x.G.traverse(r=>{{r.isMesh&&(r.matrixAutoUpdate=!1,r.updateMatrix())}});{n["es"]}.add(x.G);x.col&&{n["qS"]}(x.col);__ex.push(x)}}catch(e){{console.error(e)}}
+for(let [k,v] of {repr([[k,v] for k,v in ver.items() if k[0]!='#'])})try{{await new Promise((r,e)=>{{let i=document.createElement("script");i.src=k+".js?v="+v;i.onload=r;i.onerror=()=>e(Error("no se ha podido cargar "+k));document.head.append(i)}});let x=await window["__"+k].crea(window.__exa={{M:{n["M"]},ani:{n["re"]}.capabilities.getMaxAnisotropy(),es:{n["es"]}{juego}}});x.G.traverse(r=>{{r.isMesh&&(r.matrixAutoUpdate=!1,r.updateMatrix())}});{n["es"]}.add(x.G);x.col&&{n["qS"]}(x.col);__ex.push(x)}}catch(e){{console.error(e)}}
 {n["Go"]}&&({n["Go"]}.ins=null);{n["S4"]}.fin={n["S4"]}.baj=null;
 try{{let o={{...{n["P"]}}},L=[];for(let [z,x,y,w] of mini?[]:[["sueca",430,1560,-.8],["trayecto",500,1801,-.5],["trayecto",-14,3255,.2],["mareny",3811,4973,3.3],["mareny",4504,4892,-1.15],["muntanyeta",-668,4268,-.55]]){{{n["Em"]}(x,y,w,.06);let g=z==="sueca"?null:{n["br"]}(z)?.G;for(let G of [g,...__ex.map(e=>e.G)])G?.traverse(m=>{{if(m.isMesh&&m.frustumCulled){{m.frustumCulled=!1;L.push(m)}}}});{n["VS"]}(.016);L.forEach(m=>m.frustumCulled=!0);L=[];await new Promise(r=>setTimeout(r))}}{n["Em"]}(o.x,o.y,o.yaw,o.pit);{n["VS"]}(.016)}}catch(e){{console.error(e)}}
 {n["lh"]}="";{n["Io"]}({n["y5"]})}})(),'''.replace('\n','')
