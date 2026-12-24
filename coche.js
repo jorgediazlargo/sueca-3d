@@ -24,16 +24,16 @@ function crea({M,J}){ // J: lo que presta el juego
   function mueve(dx,dy,dr){const x0=A.x,y0=A.y,r0=A.rum;const rum0=r0+dr;let x=x0+dx,y=y0+dy,rum=rum0,toc=0;
     for(let n=0;n<5;n++){let hay=false;const u=-Math.sin(rum),v=Math.cos(rum);for(const k of EJES){const a=x+u*k,b=y+v*k,c=orilla(a,b);if(c){x+=c[0];y+=c[1];rum+=lim(-.03,.03,(v*c[0]-u*c[1])*-k*.25);toc+=.004}const e=empuja(a,b);if(!e)continue;const l=Math.hypot(...e);if(l<.004)continue;hay=true;toc+=l;x+=e[0]*.8;y+=e[1]*.8;/* el empujón también gira el coche */rum+=lim(-.05,.05,(v*e[0]-u*e[1])*-k*.25)}if(!hay)break}
     const m0=malo(x0,y0,r0);
-    if(vale(malo(x,y,rum),m0)&&sube(x,y)){A.x=x;A.y=y;A.rum=rum;return toc}
+    if(vale(malo(x,y,rum),m0)&&alcanza(x,y)){A.x=x;A.y=y;A.rum=rum;return toc}
     // los empujones no han servido (encajado entre dos cosas): el movimiento a secas, si no lo mete más
-    if(vale(malo(x0+dx,y0+dy,rum0),m0)&&sube(x0+dx,y0+dy)){A.x=x0+dx;A.y=y0+dy;A.rum=rum0;return toc}
-    if(vale(malo(x0+dx,y0+dy,r0),m0)&&sube(x0+dx,y0+dy)){A.x=x0+dx;A.y=y0+dy;return toc}
+    if(vale(malo(x0+dx,y0+dy,rum0),m0)&&alcanza(x0+dx,y0+dy)){A.x=x0+dx;A.y=y0+dy;A.rum=rum0;return toc}
+    if(vale(malo(x0+dx,y0+dy,r0),m0)&&alcanza(x0+dx,y0+dy)){A.x=x0+dx;A.y=y0+dy;return toc}
     return 9}
   // cuánto invade: metros fuera de lo pisable más metros dentro de paredes y objetos, en el peor de los tres círculos
   const malo=(x,y,rum)=>{const u=-Math.sin(rum),v=Math.cos(rum);let m=0;for(const k of EJES){const a=x+u*k,b=y+v*k,e=empuja(a,b);m=Math.max(m,Math.max(0,Math.min(2,J.borde(a,b)))*.5+(e?Math.hypot(...e):0))}return m};
   const vale=(m,m0)=>m<.25||m<m0+1e-4&&m0<1.5;
   // a qué altura queda en (x,y) viniendo de la que lleva; null si no se puede pasar (borde de un puente, muro de un túnel)
-  const sube=(x,y)=>{const z=J.niv(x,y,A.niv);if(z===null)return false;if(Math.abs(z)>1)for(const l of[.8,-.8])if(J.niv(x+Math.cos(A.rum)*l,y+Math.sin(A.rum)*l,z)===null)return false;A.niv=z;return true};
+  const alcanza=(x,y)=>{const z=J.niv(x,y,A.niv);if(z===null)return false;if(Math.abs(z)>1)for(const l of[.8,-.8])if(J.niv(x+Math.cos(A.rum)*l,y+Math.sin(A.rum)*l,z)===null)return false;A.niv=z;return true};
   const cabeAprox=(x,y,rum)=>{const u=-Math.sin(rum),v=Math.cos(rum);return EJES.every(k=>{const e=empuja(x+u*k,y+v*k);return!e||Math.hypot(...e)<.25})};
   // en el límite de lo pisable el coche resbala a lo largo en vez de clavarse
   function resbala(dx,dy){const l=Math.hypot(dx,dy);if(l<1e-5)return false;for(const a of[.12,-.12,.3,-.3,.6,-.6]){const c=Math.cos(a),s=Math.sin(a);if(mueve((dx*c-dy*s)*.8,(dx*s+dy*c)*.8,a*.35)<9)return true}return false}
