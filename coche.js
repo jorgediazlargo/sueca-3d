@@ -10,7 +10,7 @@ function crea({M,J}){ // J: lo que presta el juego
     // malla de una sola copia: así el color de la pintura entra igual que en los aparcados
     for(const m of[...g.children])if(m.isMesh){const i=new T.InstancedMesh(m.geometry,m.material,1);i.setMatrixAt(0,I);i.setColorAt(0,m.name==='sombracoche'?new T.Color(1,1,1):bl);i.name=m.name;i.castShadow=false;i.receiveShadow=true;i.frustumCulled=false;i.userData.filtro=()=>true;/* el juego descarta las copias por su posición y ésta se mueve con el grupo */caja.add(i)}}
   // estado: rum es el rumbo con el criterio del juego (0 = norte, crece hacia la izquierda)
-  const A={x:0,y:0,niv:0,rum:0,v:0,z:0,cab:0,ala:0,vol:0,hay:false};let on=false,quieto=9,ant=0,camD=6.2,son=null,choque=0,obs=null;
+  const A={x:0,y:0,niv:0,rum:0,v:0,z:0,cab:0,ala:0,vol:0,hay:false};let on=false,quieto=9,ant=0,camD=6.2,camB=0,son=null,choque=0,obs=null;
   const adel=()=>[-Math.sin(A.rum),Math.cos(A.rum)];
   // --- choques: tres círculos a lo largo del coche contra paredes, objetos y el límite de lo pisable
   const lista=(m,x,y)=>m.get(Math.floor(x/LAR)*4096+Math.floor(y/LAR));
@@ -90,7 +90,10 @@ function crea({M,J}){ // J: lo que presta el juego
       return{v:Math.hypot(A.x-x0,A.y-y0)/Math.max(t,.001),z:A.z,m:J.pisa(A.x,A.y,A.niv).m}},
     // cámara detrás y por encima; si hay una pared detrás, se acerca
     camara(c,fov){const y=P.yaw,p=lim(-.9,.35,P.pit),u=-Math.sin(y),v=Math.cos(y),q=6.2+Math.min(1.6,Math.abs(A.v)*.07);let d=q;for(let s=1.6;s<=q;s+=.4){const x=A.x-u*s,w=A.y-v*s;if((lista(J.segs,x,w)||[]).some(g=>{if(J.salta(g,A.niv))return false;const a=g[2]-g[0],b=g[3]-g[1],t=lim(0,1,((x-g[0])*a+(w-g[1])*b)/(a*a+b*b||1));return Math.hypot(x-g[0]-a*t,w-g[1]-b*t)<.35&&!(g[4]<1.6)})){d=Math.max(2.2,s-.5);break}}
-      camD+=(d-camD)*(d<camD?.35:.06);const el=lim(.14,1.1,.26-p*.9),r=camD;c.position.set(A.x-u*r*Math.cos(el),A.z+1.15+r*Math.sin(el),-(A.y-v*r*Math.cos(el)));c.rotation.set(-el*.62+Math.max(0,p)*.8,y,0);const f=fov+Math.min(7,Math.abs(A.v)*.28);if(Math.abs(c.fov-f)>.05){c.fov=f;c.updateProjectionMatrix()}},
+      camD+=(d-camD)*(d<camD?.35:.06);const el=lim(.14,1.1,.26-p*.9),r=camD;let yc=A.z+1.15+r*Math.sin(el);
+      // en un túnel (tunels.js da la altura del techo) baja para no salirse por arriba ni quedar detrás del dintel
+      if(window.__techo){let t=1e3;for(let s=0;s<=r+.6;s+=.7)t=Math.min(t,window.__techo(A.x-u*s,A.y-v*s,A.niv)??1e3);const b=Math.max(0,yc-t+.32);camB+=(b-camB)*(b>camB?.3:.05);if(camB<.002)camB=0;yc-=camB}
+      c.position.set(A.x-u*r*Math.cos(el),yc,-(A.y-v*r*Math.cos(el)));c.rotation.set(-el*.62+Math.max(0,p)*.8+camB*.1,y,0);const f=fov+Math.min(7,Math.abs(A.v)*.28);if(Math.abs(c.fov-f)>.05){c.fov=f;c.updateProjectionMatrix()}},
   };
 }
 window.__coche={crea};

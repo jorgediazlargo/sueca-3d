@@ -42,16 +42,16 @@ for f,n in N.items():
         V=re.escape(n['V9'])
         s=una(s,rf'=({V}\?\.niebla\|\|\[90\+70\*[\w$]+,420\+1080\*[\w$]+\])',lambda m:f'=__nie({m[1]},{n["y5"]},{n["cam"]}.position)')
         s=una(s,rf'\*\({V}\?{V}\.expo:1\)',lambda m:f'*({n["V9"]}?{n["V9"]}.expo+({n["y5"]}==="trayecto"?.12*__cerca({n["P"]}.x,{n["P"]}.y):0):1)')
-        # altura del suelo sobre el camino
-        s=una(s,r'=\(([\w$]+),([\w$]+),([\w$]+)\)=>\(([\w$]+)\(so\(\1,\2\)\)\|\|\{pisa:([\w$]+)\}\)\.pisa\(\1,\2,\3\)',lambda m:f'=({m[1]},{m[2]},{m[3]})=>{{for(let e of __ex){{let p=e.alza?.({m[1]},{m[2]});if(p)return p}}return({m[4]}(so({m[1]},{m[2]}))||{{pisa:{m[5]}}}).pisa({m[1]},{m[2]},{m[3]})}}')
+        # altura del suelo sobre el camino (la variable del bucle no puede ser `e`: en el móvil el tercer parámetro, z, se llama así)
+        s=una(s,r'=\(([\w$]+),([\w$]+),([\w$]+)\)=>\(([\w$]+)\(so\(\1,\2\)\)\|\|\{pisa:([\w$]+)\}\)\.pisa\(\1,\2,\3\)',lambda m:f'=({m[1]},{m[2]},{m[3]})=>{{for(let ex$ of __ex){{let p=ex$.alza?.({m[1]},{m[2]});if(p)return p}}return({m[4]}(so({m[1]},{m[2]}))||{{pisa:{m[5]}}}).pisa({m[1]},{m[2]},{m[3]})}}')
         # lo que hay que poner al día en cada fotograma
         s=una(s,rf'({re.escape(n["cam"])}\.updateMatrixWorld\(\);let ([\w$]+)=!!([\w$]+)\?\.enAire,[^;]*;)',lambda m:m[1]+f'for(let e of __ex)e.mira?.({{cam:{n["cam"]},zona:{n["y5"]},mun:{n["br"]}("muntanyeta"),aire:{m[2]}}});')
     # 3bis. alturas: ir por encima o por debajo de algo. Una pieza extra puede dar `nivel(x,y,z)`: la altura a la que se queda quien
     #       está a z y pasa a (x,y); null si no se puede pasar; undefined si ahí no manda ella. z sin definir = se aparece ahí de golpe.
     #       Los choques con `alt`=[de,a] solo cuentan yendo a esa altura; los demás, entre -1,2 y 3 m.
     if 'cavall' in ver:
-        s=una(s,r'let p=e\.alza\?\.\(([\w$]+),([\w$]+)\);if\(p\)return p\}return\(([\w$]+)\(so\(\1,\2\)\)\|\|\{pisa:([\w$]+)\}\)\.pisa\(\1,\2,([\w$]+)\)',
-              lambda m:m[0].replace(f'e.alza?.({m[1]},{m[2]})',f'e.alza?.({m[1]},{m[2]},{m[5]})'))
+        s=una(s,r'let p=ex\$\.alza\?\.\(([\w$]+),([\w$]+)\);if\(p\)return p\}return\(([\w$]+)\(so\(\1,\2\)\)\|\|\{pisa:([\w$]+)\}\)\.pisa\(\1,\2,([\w$]+)\)',
+              lambda m:m[0].replace(f'ex$.alza?.({m[1]},{m[2]})',f'ex$.alza?.({m[1]},{m[2]},{m[5]})'))
     m=re.search(r'function ([\w$]+)\(([\w$]+)\)\{for\(let ([\w$]+)=0;\3<4;\3\+\+\)\{let [\w$]+=!1;for\(let ([\w$]+) of [\w$]+\.get\([^{]*?\|\|\[\]\)\{.*?for\(let ([\w$]+) of [\w$]+\.get\([^{]*?\|\|\[\]\)\{',s); assert m
     v=m[0].replace(f'({m[2]}){{',f'({m[2]},Z){{',1); assert m[4]==m[5]
     v=re.sub(r'\|\|\[\]\)\{',lambda k:k[0]+f'if(__salta({m[4]},Z))continue;',v); s=uno(s,m[0],v); choca=m[1]
@@ -82,7 +82,7 @@ for f,n in N.items():
         em=n['Em']; s=una(s,rf'function {re.escape(em)}\(([^)]*)\)\{{',lambda m:m[0]+'for(let e of __ex)e.on&&e.baja(!0);')
         segs,circ=re.search(rf'function {re.escape(n["qS"])}\([\w$]+\)\{{.*?=([\w$]+)\.get\([\w$]+\);.*?=([\w$]+)\.get\([\w$]+\);',s).groups()
         den=re.search(r'\}\),([\w$]+)&&\(\1\.dentro=!1\);let',s)[1]
-        km=re.search(r'([\w$]+)=\([\w$]+,[\w$]+,[\w$]+\)=>\{for\(let e of __ex\)\{let p=e\.alza',s)[1]
+        km=re.search(r'([\w$]+)=\([\w$]+,[\w$]+,[\w$]+\)=>\{for\(let ex\$ of __ex\)\{let p=ex\$\.alza',s)[1]
         juego=f',J:{{P:{n["P"]},man:{man},borde:{z},pisa:{km},zona:{so},segs:{segs},circ:{circ},niv:__sube,salta:__salta,anade:{n["qS"]},son:{son},dentro:()=>!!{den}?.dentro}},movil:{"!0" if n["pre"] else "!1"}'
     else: juego=''
     # sitios nuevos en «Ir a» y en el mapa
