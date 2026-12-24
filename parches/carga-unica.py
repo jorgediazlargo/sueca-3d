@@ -1,4 +1,4 @@
-"""Carga única y piezas extra (poli.js, costuras.js) sobre app.js y m/app.js compilados.
+"""Carga única y piezas extra (poli.js, costuras.js, cavall.js, coche.js) sobre app.js y m/app.js compilados.
 Uso: python3 parche.py <carpeta de sueca-3d>. Parte siempre de la versión original (git show BASE:)."""
 import sys,subprocess,hashlib,re,os
 W=sys.argv[1]; BASE='a0889a2'
@@ -8,12 +8,18 @@ N={ # nombres minificados de cada versión
 }
 def uno(s,a,b):
     assert s.count(a)==1,(s.count(a),a[:90]); return s.replace(a,b)
+def una(s,r,f):
+    s,c=re.subn(r,f,s); assert c==1,(c,r[:90]); return s
 ver={}
-for p in ('poli.js','costuras.js'):
+for p in ('poli.js','costuras.js','cavall.js','coche.js'):
     ruta=os.path.join(W,p)
     if os.path.exists(ruta): ver[p[:-3]]=hashlib.md5(open(ruta,'rb').read()).hexdigest()[:8]
 for f,n in N.items():
     s=subprocess.run(['git','-C',W,'show',f'{BASE}:{f}'],capture_output=True,check=True).stdout.decode('utf8')
+    # los datos embebidos (base64) se apartan mientras se busca en el código: va mucho más rápido y no se tocan por error
+    datos=[]
+    def aparta(m): datos.append(m[0]); return f'@@{len(datos)-1}@@'
+    s=re.sub(r'[A-Za-z0-9+/=]{400,}',aparta,s)
     if f=='m/app.js':
         # estos se leen del propio código: misma estructura, otros nombres
         m=re.search(r'\.add\(t\.G\),([\w$]+)\(t\.col\),([\w$]+)&&\(\2\.ins=null\),([\w$]+)\.fin=',s) or re.search(r'\.G\),([\w$]+)\([\w$]+\.col\),([\w$]+)&&\(\2\.ins=null\),([\w$]+)\.fin=',s)
@@ -22,21 +28,53 @@ for f,n in N.items():
     n['Em']=re.search(r',poner:([\w$]+),IR:',s).group(1); n['VS']=re.search(r'updateProjectionMatrix\(\)\),([\w$]+)\(\)\},listo:!0',s).group(1)
     a,b=n['f']; z,so=n['zh'],n['so']
     # 1. pisable: también las piezas extra
-    s=uno(s,f'var {z}=({a},{b})=>{{if({so}(',f'var __ex=[],{z}=({a},{b})=>{{let r=__zh({a},{b});if({so}({a},{b})!=="muntanyeta")for(let e of __ex)r=Math.min(r,e.borde({a},{b}));return r}},__zh=({a},{b})=>{{if({so}(')
+    s=uno(s,f'var {z}=({a},{b})=>{{if({so}(',f'var __ex=[],{z}=({a},{b})=>{{let r=__zh({a},{b}),m={so}({a},{b})==="muntanyeta";for(let e of __ex)if(!m||e.siempre)r=Math.min(r,e.borde({a},{b}));return r}},__zh=({a},{b})=>{{if({so}(')
     # 2. rótulo del sitio
     s=uno(s,f'else if({n["V9"]}){a}={n["V9"]}.donde(',f'else if(__ex.some(e=>{a}=e.donde?.({n["P"]}.x,{n["P"]}.y)||""));else if({n["V9"]}){a}={n["V9"]}.donde(')
     # 3. visibles con Sueca o con la carretera
-    s=uno(s,f'{n["w3"]}.G.visible=i.sueca;',f'{n["w3"]}.G.visible=i.sueca;for(let o of __ex)o.G.visible={a}!=="muntanyeta";')
+    s=uno(s,f'{n["w3"]}.G.visible=i.sueca;',f'{n["w3"]}.G.visible=i.sueca;for(let o of __ex)o.G.visible={a}!=="muntanyeta"||!!o.siempre;')
+    # 3b. Camí del Cavall: la zona de la Muntanyeta empieza donde empieza su suelo, y se ve ya desde la mitad del camino
+    if 'cavall' in ver:
+        s=uno(s,f'{a}<0&&{b}>3800?"muntanyeta"',f'{a}<0&&{b}>3913?"muntanyeta"')
+        s=una(s,r',muntanyeta:!!([\w$]+)&&([\w$]+)==="muntanyeta"\}',lambda m:f',muntanyeta:!!{m[1]}&&({m[2]}==="muntanyeta"||{m[2]}==="trayecto"&&__cerca(@IOX@,@IOY@)>0)}}')
+        x,y=re.search(rf'function {re.escape(n["Io"])}\([\w$]+,([\w$]+)={re.escape(n["P"])}\.x,([\w$]+)={re.escape(n["P"])}\.y',s).groups(); s=uno(uno(s,'@IOX@',x),'@IOY@',y)
+        s=uno(s,'var __ex=[],','var __ex=[],__cerca=(x,y)=>{let k=0;for(let e of __ex)e.cerca&&(k=Math.max(k,e.cerca(x,y)));return k},__nie=(f,z,c)=>{let k=z==="trayecto"?__cerca(c.x,-c.z):0;return k?[f[0]+(220-f[0])*k,f[1]*Math.pow(3600/f[1],k)]:f},')
+        V=re.escape(n['V9'])
+        s=una(s,rf'=({V}\?\.niebla\|\|\[90\+70\*[\w$]+,420\+1080\*[\w$]+\])',lambda m:f'=__nie({m[1]},{n["y5"]},{n["cam"]}.position)')
+        s=una(s,rf'\*\({V}\?{V}\.expo:1\)',lambda m:f'*({n["V9"]}?{n["V9"]}.expo+({n["y5"]}==="trayecto"?.12*__cerca({n["P"]}.x,{n["P"]}.y):0):1)')
+        # altura del suelo sobre el camino
+        s=una(s,r'=\(([\w$]+),([\w$]+),([\w$]+)\)=>\(([\w$]+)\(so\(\1,\2\)\)\|\|\{pisa:([\w$]+)\}\)\.pisa\(\1,\2,\3\)',lambda m:f'=({m[1]},{m[2]},{m[3]})=>{{for(let e of __ex){{let p=e.alza?.({m[1]},{m[2]});if(p)return p}}return({m[4]}(so({m[1]},{m[2]}))||{{pisa:{m[5]}}}).pisa({m[1]},{m[2]},{m[3]})}}')
+        # lo que hay que poner al día en cada fotograma
+        s=una(s,rf'({re.escape(n["cam"])}\.updateMatrixWorld\(\);let ([\w$]+)=!!([\w$]+)\?\.enAire,[^;]*;)',lambda m:m[1]+f'for(let e of __ex)e.mira?.({{cam:{n["cam"]},zona:{n["y5"]},mun:{n["br"]}("muntanyeta"),aire:{m[2]}}});')
+    # 3c. coche: mientras se conduce, él mueve al jugador y pone la cámara
+    if 'coche' in ver:
+        P=re.escape(n['P'])
+        m=re.search(rf'function ([\w$]+)\(([\w$]+)\)\{{let\{{f:[\w$]+,l:[\w$]+,v:[\w$]+\}}=([\w$]+)\.paso\(\2,([\w$]+)\),.*?\b([\w$]+)\+=\(([\w$]+)\.y-\5\)\*\(1-Math\.exp\(-\2\*11\)\);.*?([\w$]+)\.tic\({P},\4,\6\.m\)\}}',s); assert m
+        gs,t,man,vel,Oo,_,son=m.groups(); cuerpo=m[0]
+        vx,vy=re.search(r'if\(([\w$]+)\+=\([\w$]+-\1\)\*[\w$]+,([\w$]+)\+=\([\w$]+-\2\)',cuerpo).groups()
+        q=re.search(rf'{re.escape(Oo)}\+=.*',cuerpo) and re.search(r'\.salto=!1,([\w$]+)\|\|\(([\w$]+)=3\.3\)',cuerpo); salto,vs=q.groups()
+        s=uno(s,f'function {gs}({t}){{let{{f:',f'function {gs}({t}){{let au=__ex.find(e=>e.on);if(au){{let r=au.paso({t});{vel}=r.v;{vx}={vy}={salto}={vs}=0;{Oo}=r.z;{son}.tic({n["P"]},0,r.m);return}}let{{f:')
+        cam=re.escape(n['cam'])
+        s=una(s,rf'(\}}let )([\w$]+)(=Math\.min\(1,Math\.max\(0,\({re.escape(vel)}-1\.6\)/\(3\.33-1\.6\)\)\),[\w$]+={re.escape("Xm") if not n["pre"] else "[$A-Za-z0-9_]+"}\|\|)',lambda m:f'}}if(__ex.some(e=>e.on&&(e.camara({n["cam"]},__fov()),!0)))return;let {m[2]}{m[3]}')
+        fov=re.search(r'let [\w$]+=([\w$]+)\+\([\w$]+\?0:4\*[\w$]+\+3\*Math\.min',s)[1]
+        s=uno(s,'var __ex=[],',f'var __ex=[],__fov=()=>{fov},')
+        # al aparecer en otro sitio, se baja
+        em=n['Em']; s=una(s,rf'function {re.escape(em)}\(([^)]*)\)\{{',lambda m:m[0]+'for(let e of __ex)e.on&&e.baja(!0);')
+        segs,circ=re.search(rf'function {re.escape(n["qS"])}\([\w$]+\)\{{.*?=([\w$]+)\.get\([\w$]+\);.*?=([\w$]+)\.get\([\w$]+\);',s).groups()
+        den=re.search(r'\}\),([\w$]+)&&\(\1\.dentro=!1\);let',s)[1]
+        km=re.search(r'([\w$]+)=\([\w$]+,[\w$]+,[\w$]+\)=>\{for\(let e of __ex\)\{let p=e\.alza',s)[1]
+        juego=f',J:{{P:{n["P"]},man:{man},borde:{z},pisa:{km},zona:{so},segs:{segs},circ:{circ},anade:{n["qS"]},son:{son},dentro:()=>!!{den}?.dentro}},movil:{"!0" if n["pre"] else "!1"}'
+    else: juego=''
     # sitios nuevos en «Ir a» y en el mapa
     if 'poli' in ver:
         k='["Carretera del Mareny",0,0,0,"trayecto",0]'
-        s=uno(s,k,'["Estadi Antonio Puchades",652,1583,-1.1],["Piscina d\\u2019estiu",465,1652,-2.2],["Pistes del poliesportiu",583,1640,-1.5],'+k)
+        s=uno(s,k,'["Estadi Antonio Puchades",652,1583,-1.1],["Piscina d\\u2019estiu",465,1652,-2.2],["Pistes del poliesportiu",583,1640,-1.5],'+('["Cam\\u00ed de la Muntanyeta",371.4,1652,.25],' if 'cavall' in ver else '')+k)
     # 4. todo antes de «Empezar», y un dibujo de cada zona para dejarla ya en la gráfica
     carga=f'''await (async()=>{{{n["Qm"]}("resto");let car={n["Q3"]}("#car");car.textContent="Trayendo la carretera, el Mareny y la Muntanyeta\\u2026";
 let mini={'!!window.__minimo' if n['pre'] else 'false'};await {n["ho"]}("trayecto");if(!mini){{await {n["ho"]}("mareny");await {n["ho"]}("muntanyeta")}}
-for(let [k,v] of {repr([[k,v] for k,v in ver.items() if k[0]!='#'])})try{{await new Promise((r,e)=>{{let i=document.createElement("script");i.src=k+".js?v="+v;i.onload=r;i.onerror=()=>e(Error("no se ha podido cargar "+k));document.head.append(i)}});let x=await window["__"+k].crea({{M:{n["M"]},ani:{n["re"]}.capabilities.getMaxAnisotropy(),es:{n["es"]}}});x.G.traverse(r=>{{r.isMesh&&(r.matrixAutoUpdate=!1,r.updateMatrix())}});{n["es"]}.add(x.G);x.col&&{n["qS"]}(x.col);__ex.push(x)}}catch(e){{console.error(e)}}
+for(let [k,v] of {repr([[k,v] for k,v in ver.items() if k[0]!='#'])})try{{await new Promise((r,e)=>{{let i=document.createElement("script");i.src=k+".js?v="+v;i.onload=r;i.onerror=()=>e(Error("no se ha podido cargar "+k));document.head.append(i)}});let x=await window["__"+k].crea({{M:{n["M"]},ani:{n["re"]}.capabilities.getMaxAnisotropy(),es:{n["es"]}{juego}}});x.G.traverse(r=>{{r.isMesh&&(r.matrixAutoUpdate=!1,r.updateMatrix())}});{n["es"]}.add(x.G);x.col&&{n["qS"]}(x.col);__ex.push(x)}}catch(e){{console.error(e)}}
 {n["Go"]}&&({n["Go"]}.ins=null);{n["S4"]}.fin={n["S4"]}.baj=null;
-try{{let o={{...{n["P"]}}},L=[];for(let [z,x,y,w] of mini?[]:[["sueca",430,1560,-.8],["trayecto",500,1801,-.5],["mareny",3811,4973,3.3],["mareny",4504,4892,-1.15],["muntanyeta",-668,4268,-.55]]){{{n["Em"]}(x,y,w,.06);let g=z==="sueca"?null:{n["br"]}(z)?.G;for(let G of [g,...__ex.map(e=>e.G)])G?.traverse(m=>{{if(m.isMesh&&m.frustumCulled){{m.frustumCulled=!1;L.push(m)}}}});{n["VS"]}(.016);L.forEach(m=>m.frustumCulled=!0);L=[];await new Promise(r=>setTimeout(r))}}{n["Em"]}(o.x,o.y,o.yaw,o.pit);{n["VS"]}(.016)}}catch(e){{console.error(e)}}
+try{{let o={{...{n["P"]}}},L=[];for(let [z,x,y,w] of mini?[]:[["sueca",430,1560,-.8],["trayecto",500,1801,-.5],["trayecto",-14,3255,.2],["mareny",3811,4973,3.3],["mareny",4504,4892,-1.15],["muntanyeta",-668,4268,-.55]]){{{n["Em"]}(x,y,w,.06);let g=z==="sueca"?null:{n["br"]}(z)?.G;for(let G of [g,...__ex.map(e=>e.G)])G?.traverse(m=>{{if(m.isMesh&&m.frustumCulled){{m.frustumCulled=!1;L.push(m)}}}});{n["VS"]}(.016);L.forEach(m=>m.frustumCulled=!0);L=[];await new Promise(r=>setTimeout(r))}}{n["Em"]}(o.x,o.y,o.yaw,o.pit);{n["VS"]}(.016)}}catch(e){{console.error(e)}}
 {n["lh"]}="";{n["Io"]}({n["y5"]})}})(),'''.replace('\n','')
     # 5. el mapa busca el encuadre desde arriba: si empieza bajo y hay sitios lejos (el polideportivo),
     #    alguno queda detrás de la cámara, el ajuste diverge y no se ve nada
@@ -46,8 +84,14 @@ try{{let o={{...{n["P"]}}},L=[];for(let [z,x,y,w] of mini?[]:[["sueca",430,1560,
     # la cadena de comas previa admite `await`, porque ya está dentro de una función async
     k=f'{n["Qm"]}(""),{n["Q3"]}("#car").remove()'
     s=uno(s,k,carga+k)
+    s=re.sub(r'@@(\d+)@@',lambda m:datos[int(m[1])],s)
     open(os.path.join(W,f),'w',encoding='utf8').write(s)
     ver['#'+f]=hashlib.md5(s.encode()).hexdigest()[:8]
 h=subprocess.run(['git','-C',W,'show',f'{BASE}:index.html'],capture_output=True,check=True).stdout.decode()
 h=uno(h,'m/app.js?v=0945c532','m/app.js?v='+ver['#m/app.js']); h=uno(h,"'app.js?v=8ceb3bd3'","'app.js?v="+ver['#app.js']+"'")
+if 'coche' in ver:
+    h=uno(h,'<dd>Andar o correr</dd>','<dd>Andar o correr</dd><dt><kbd>F</kbd></dt><dd>Coger el coche o bajar. W acelera, S frena</dd>')
+    h=uno(h,'<dt><b>Mapa redondo</b></dt>','<dt><b>Botón del coche</b></dt><dd>Cogerlo o bajar. La palanca acelera, frena y gira</dd><dt><b>Mapa redondo</b></dt>')
+if 'cavall' in ver:
+    h=uno(h,'5 km corriendo, o un salto desde «Ir a».','5 km corriendo, o en coche. También por el Camí del Cavall hasta la Muntanyeta dels Sants. O un salto desde «Ir a».')
 open(os.path.join(W,'index.html'),'w').write(h); print(ver)
