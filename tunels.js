@@ -63,15 +63,24 @@ const donde=(x,y)=>{const h=zona(x,y)&&hueco(x,y);return h?h.q[0]==='r'||h.q[0]=
 window.__techo=(x,y,z)=>{if(!(z<HON)||!zona(x,y))return;let t;for(const e of bajo(x,y,.3))if(e.cub)t=Math.min(t??9,e.c.te);return t};
 
 // --- quita del suelo del pueblo lo que cae dentro de los huecos, cortando los triángulos por su borde
+const HB=H.reduce((o,h)=>[Math.min(o[0],h.b[0]),Math.max(o[1],h.b[1]),Math.min(o[2],h.b[2]),Math.max(o[3],h.b[3])],[1e9,-1e9,1e9,-1e9]);
 const area=D=>{let a=0;for(let i=0;i<D.length;i++){const p=D[i],q=D[(i+1)%D.length];a+=p.x*q.y-q.x*p.y}return D.length>2?Math.abs(a)/2:0};
 // valor en bruto de un atributo, tal como está en la memoria: en el móvil los hay entrelazados y de coma flotante de 16 bits
 const bruto=(q,j,k)=>q.data?q.data.array[j*q.data.stride+q.offset+k]:q.array[j*q.itemSize+k];
-function recorta(m){const T=window.__comun.three,g0=m.userData.sinHueco||m.geometry,ix=g0.index?.array,p=g0.attributes.position;if(!(p?.data||p)?.array)return 0;const n=ix?ix.length:p.count,W=m.matrixWorld.elements,A=Object.values(g0.attributes),cen=[W[0]===1&&W[5]===1&&W[10]===1,W[12],W[13],W[14]];if(!cen[0]&&n>60)return 0;
+// el código de cada vértice se calcula al necesitarlo y se guarda por bloque: en el móvil cientos de mallas comparten uno de más de un millón de vértices, y cada una pinta solo su tramo del índice (drawRange)
+let COD=new Map;
+function recorta(m){const T=window.__comun.three,g0=m.userData.sinHueco||m.geometry,ix=g0.index?.array,p=g0.attributes.position;if(!(p?.data||p)?.array)return 0;const n0=g0.drawRange.start,n1=Math.min(ix?ix.length:p.count,n0+g0.drawRange.count),n=n1-n0,W=m.matrixWorld.elements,A=Object.values(g0.attributes),cen=[W[0]===1&&W[5]===1&&W[10]===1,W[12],W[13],W[14]];if(!cen[0]&&n>60)return 0;
+  // descarte rápido, que la escena tiene millones de triángulos: primero la malla entera (si no comparte vértices con otras) y luego cada vértice, una sola vez.
+  // 1 oeste · 2 este · 4 sur · 8 norte de los huecos; 16 demasiado alto o hondo para ser suelo
+  const nu=p.count;if(nu<=n){if(!g0.boundingSphere)g0.computeBoundingSphere();const es=g0.boundingSphere.clone().applyMatrix4(m.matrixWorld),er=es.radius;if(es.center.x+er<HB[0]||es.center.x-er>HB[1]||-es.center.z+er<HB[2]||-es.center.z-er>HB[3])return 0}
+  const cl=m.matrixWorld.elements.join();let ca=COD.get(p);if(!ca||ca.cl!==cl)COD.set(p,ca={cl,cod:new Uint8Array(nu)});const cod=ca.cod,vt=new T.Vector3;
+  const co=j=>{if(cod[j])return cod[j];vt.fromBufferAttribute(p,j).applyMatrix4(m.matrixWorld);const x=vt.x,y=-vt.z,z=vt.y;return cod[j]=32|(x<HB[0]?1:x>HB[1]?2:0)|(y<HB[2]?4:y>HB[3]?8:0)|(z>.05||z<-4.6?16:0)}
+  const pasa=(a,b,c)=>{a=co(a);b=co(b);c=co(c);return!(a&b&c&15)&&!((a|b|c)&16)};
+  let hay=false;for(let i=n0;i<n1&&!hay;i+=3)hay=ix?pasa(ix[i],ix[i+1],ix[i+2]):pasa(i,i+1,i+2);if(!hay)return 0;
   const v=new T.Vector3,X=j=>{v.fromBufferAttribute(p,j).applyMatrix4(m.matrixWorld);return[v.x,-v.z,v.y]},I=[],nv=[];let nue=p.count,toca=0;
   const mete=(a,b,t)=>{nv.push(A.map(q=>{const r=[];for(let k=0;k<q.itemSize;k++)r.push(li(a.v(q,k),b.v(q,k),t));return r}));const id=nue++,d=nv[nv.length-1];return{x:li(a.x,b.x,t),y:li(a.y,b.y,t),id,v:(q,k)=>d[A.indexOf(q)][k]}};
-  for(let i=0;i<n;i+=3){const J=[0,1,2].map(k=>ix?ix[i+k]:i+k),x0=p.getX(J[0])+cen[1];
-    if(cen[0]&&n>60){const x1=p.getX(J[1])+cen[1],x2=p.getX(J[2])+cen[1];if(Math.max(x0,x1,x2)<35||Math.min(x0,x1,x2)>385){I.push(...J);continue}}
-    const P=J.map(X);if(P.some(q=>q[2]>.05||q[2]<-4.6)){I.push(...J);continue}
+  for(let i=n0;i<n1;i+=3){const a=ix?ix[i]:i,b=ix?ix[i+1]:i+1,c=ix?ix[i+2]:i+2;if(!pasa(a,b,c)){I.push(a,b,c);continue}
+    const J=[a,b,c],P=J.map(X);
     const bx=[Math.min(P[0][0],P[1][0],P[2][0]),Math.max(P[0][0],P[1][0],P[2][0]),Math.min(P[0][1],P[1][1],P[2][1]),Math.max(P[0][1],P[1][1],P[2][1])];let L=null,cor=false;
     for(const h of H){if(bx[0]>h.b[1]||bx[1]<h.b[0]||bx[2]>h.b[3]||bx[3]<h.b[2])continue;L=L||[J.map((j,k)=>({x:P[k][0],y:P[k][1],id:j,v:(q,c)=>bruto(q,j,c)}))];const S=[];
       for(const D0 of L){let D=D0;const F=[];for(let k=0;k<4&&D.length>2;k++){const a=h.P[k],b=h.P[(k+1)%4],l=dis(a,b),f=D.map(e=>((b[0]-a[0])*(e.y-a[1])-(b[1]-a[1])*(e.x-a[0]))/l),de=[],fu=[];
@@ -194,7 +203,7 @@ function crea({es,movil,J}){
     const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;mPin.map=t;const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(SE.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(SE.n,3));g.setAttribute('uv',new T.Float32BufferAttribute(SE.u,2));g.setIndex(SE.i);const m=new T.Mesh(g,mPin);m.name='tunels-senals';m.receiveShadow=true;G.add(m)}
 
   // ===== el suelo de encima: huecos, coches aparcados que caen en ellos y sus choques
-  let nr=0;const L=[];es.updateMatrixWorld?.();let ce=null;es.traverse(o=>{if(o.userData?.cerca?.coches)ce=o.userData.cerca;if(o.isMesh&&!o.isInstancedMesh&&!o.isBatchedMesh&&!o.material.isShaderMaterial&&!/^(tunels|ponts|lote|desgaste|pueblo-aceras)/.test(o.name)&&o.geometry.attributes.position)L.push(o)});for(const o of L)nr+=recorta(o);
+  let nr=0;const L=[];es.updateMatrixWorld?.();let ce=null;es.traverse(o=>{if(o.userData?.cerca?.coches)ce=o.userData.cerca;if(o.isMesh&&!o.isInstancedMesh&&!o.isBatchedMesh&&!o.material.isShaderMaterial&&!/^(tunels|ponts|lote|desgaste|pueblo-aceras)/.test(o.name)&&o.geometry.attributes.position)L.push(o)});for(const o of L)nr+=recorta(o);COD=new Map;
   const fuera=[];if(ce?.coches?.V)for(const v of ce.coches.V){const d=v.x0??v[0],e=v.y0??v[1];if(zona(d,e)&&[-2.1,-1.05,0,1.05,2.1].some(k=>hueco(d+Math.cos(v[2])*k,e+Math.sin(v[2])*k,1.05))){fuera.push([d,e]);v.x0=d;v.y0=e;v[0]=v[1]=1e7}}
   if(ce)ce.ux=1e9;
   // los de la zona de la plaza y la estación son copias instanciadas que se rehacen al andar: las que caen en el hueco se mandan bajo tierra
