@@ -1,4 +1,4 @@
-"""Carga única y piezas extra (poli.js, costuras.js, cavall.js, tunels.js, ponts.js, coche.js; ponts.json, tramos elevados) sobre app.js y m/app.js compilados.
+"""Carga única (ordenador) o por zonas (móvil) y piezas extra (poli.js, costuras.js, cavall.js, tunels.js, ponts.js, coche.js; ponts.json, tramos elevados) sobre app.js y m/app.js compilados.
 Uso: python3 parche.py <carpeta de sueca-3d>. Parte siempre de la versión original (git show BASE:)."""
 import sys,subprocess,hashlib,re,os,json
 W=sys.argv[1]; BASE='a0889a2'
@@ -10,6 +10,57 @@ def uno(s,a,b):
     assert s.count(a)==1,(s.count(a),a[:90]); return s.replace(a,b)
 def una(s,r,f):
     s,c=re.subn(r,f,s); assert c==1,(c,r[:90]); return s
+def movil(s,n,ver):
+    """En el teléfono no cabe todo a la vez: Safari cierra la página. Se carga Sueca con sus piezas; la carretera, el Mareny y la Muntanyeta, al acercarse
+    o al elegirlas en «Ir a». Y las fotos de los materiales van en ASTC (parches/astc.py), que la gráfica lee sin descomprimir."""
+    A=json.load(open(os.path.join(W,'parches/astc.json')))
+    # las que además se leen desde el programa necesitan también el JPG
+    LEE='estuco estuco_n ladrillo ladrillo_n cara cara_n losacara losacara_n sillar sillar_n chapa chapa_n'.split()
+    A={k:v+([1] if k.rsplit('-',1)[0] in LEE else []) for k,v in A.items()}
+    # sólo datos: se leen y no se dibujan, así que no se suben a la gráfica
+    SOLO=[f for f in os.listdir(os.path.join(W,'m')) if re.match(r'(trayecto_campos|muntanyeta_alt)-\w+\.png$',f)]; assert len(SOLO)==2,SOLO
+    m=re.search(r'function [\w$]+\(\)\{let ([\w$]+)=([\w$]+)\.prototype\.load;\2\.prototype\.load=function\(\.\.\.([\w$]+)\)\{let ([\w$]+)=\1\.apply\(this,\3\);return ([\w$]+)\.push\(\[\4,performance\.now\(\)\]\),\4\}\}',s); assert m
+    f,L,a,t,P=m.groups(); Tx=re.search(re.escape(L)+r'=class extends [\w$]+\{constructor\(\w\)\{super\(\w\)\}load\(t,e,r,i\)\{let a=new ([\w$]+),',s)[1]
+    v=m[0].replace(f'let {t}={f}.apply',f'let AS=__astc(this,{a},{f},{Tx});if(AS){{__txs.push(AS);{P}.push([AS,performance.now()]);return AS}}let {t}={f}.apply').replace(f'return {P}.push([{t},performance.now()]),{t}',f'__txs.push({t});return __solo.has({a}[0].split("/").pop())||{P}.push([{t},performance.now()]),{t}')
+    s=uno(s,m[0],v)
+    js=f'''var __AS={json.dumps(A,separators=(",",":"))},__solo=new Set({json.dumps(SOLO)}),__hay,__astc=(yo,[u,ok,pr,ko],orig,Tx)=>{{let q=__AS[u.split("/").pop()];if(!q)return;__hay??=!!{n["re"]}.getContext().getExtension("WEBGL_compressed_texture_astc");if(!__hay)return;
+let [f,w,h,b,lee]=q,t=new Tx;(async()=>{{let img=lee?new Promise((s,n)=>orig.call(yo,u,x=>s(x.image),void 0,n)):{{width:w,height:h,complete:!0}},r=await fetch("m/"+f);if(!r.ok)throw Error(f);
+let d=new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream("deflate"))).arrayBuffer()),M=[];for(let i=0,k=0;k<d.length;i++){{let W=Math.max(1,w>>i),H=Math.max(1,h>>i),l=16*Math.ceil(W/b)*Math.ceil(H/b);M.push({{data:d.subarray(k,k+l),width:W,height:H}});k+=l}}
+t.image=await img;t.mipmaps=M;t.format={{4:37808,5:37810,6:37812,8:37815}}[b];t.isCompressedTexture=!0;t.generateMipmaps=!1;t.onUpdate=()=>{{t.onUpdate=null;for(let m of M)m.data=null}};t.clone=function(){{let c=Tx.prototype.clone.call(this);c.isCompressedTexture=!0;return c}}}})().then(()=>{{t.needsUpdate=!0;ok?.(t)}},()=>orig.call(yo,u,x=>{{t.image=x.image;t.needsUpdate=!0;ok?.(t)}},pr,ko));return t}};'''.replace('\n','')
+    s=uno(s,'var __ex=[],',js+'var __ex=[],')
+    V=[[k,v] for k,v in ver.items() if k[0]!='#']
+    pon=f'''var __pieza=async L=>{{for(let [k,v] of {json.dumps(V)})if(L.includes(k)&&!__ex.some(e=>e.k$===k))try{{await new Promise((r,e)=>{{let i=document.createElement("script");i.src=k+".js?v="+v;i.onload=r;i.onerror=()=>e(Error("no se ha podido cargar "+k));document.head.append(i)}});let x=await window["__"+k].crea(window.__exa);x.k$=k;x.orden={json.dumps([k for k,_ in V])}.indexOf(k);x.G.traverse(r=>{{r.isMesh&&(r.matrixAutoUpdate=!1,r.updateMatrix())}});{n["es"]}.add(x.G);x.col&&!__col.has(k)&&(__col.add(k),{n["qS"]}(x.col));__ex.push(x);__ex.sort((a,b)=>a.orden-b.orden)}}catch(e){{console.error(e)}}{n["Go"]}&&({n["Go"]}.ins=null);{n["S4"]}.fin={n["S4"]}.baj=null;{n["lh"]}="";{n["Io"]}({n["y5"]})}};'''
+    s=uno(s,'var __ex=[],',pon+'var __ex=[],')
+    # costuras y el Camí del Cavall van con la carretera
+    s=una(s,rf'{re.escape(n["Io"])}\({re.escape(n["y5"])}\),!0\}}catch\(',lambda m:f'{n["Io"]}({n["y5"]}),n==="trayecto"&&await __pieza(["costuras","cavall"]),!0}}catch(')
+    s=uno(s,'!!o.siempre;for(let o of','!!o.siempre,'+n["f"][0]+'!=="muntanyeta"&&["costuras","cavall"].includes(o.k$)&&(o.G.visible&&=!!'+n["br"]+'("trayecto"));for(let o of')
+    exa=re.search(r'window\.__exa=(\{.*?\})\);x\.G',n['carga'])[1]
+    # soltar las zonas que quedan atrás: mallas, texturas y rótulos del mapa. Al volver se cargan otra vez
+    k=re.escape;Es,Re,P,Zk,Io,Ma,Br=n['es'],n['re'],n['P'],n['y5'],n['Io'],'',n['br']
+    m=re.search(r'window\.__sueca=\{.*?quita\(([\w$]+)\)\{let ([\w$]+)=[\w$]+\(\1\);\2&&\(.*?,([\w$]+)\[\1\]=null,\1==="mareny"\?([\w$]+)=null:\1==="muntanyeta"\?([\w$]+)=null:([\w$]+)=null,([\w$]+)=',s); assert m
+    ZP,mar,mun,tra,cor=m[3],m[4],m[5],m[6],m[7]
+    mapa=re.search(r'"Ermita dels Sants de la Pedra",0,0,0,"muntanyeta",1\]\],([\w$]+)=null',s)[1]
+    ZLm=re.search(r'"trayecto"&&'+k(P)+r'\.x>([\w$]+)-1500&&',s)[1]
+    js=f'''var __txs=[],__mk={{}},__bos,__ids={{}},__col=new Set,__sob={{}},__tx=(G,S,Q)=>{{let M=m=>{{if(!m||Q.has(m))return;Q.add(m);for(let v of[...Object.values(m),...Object.values({Re}.properties.get(m).uniforms||{{}}).map(u=>u?.value)].flat())v?.isTexture&&S.add(v)}};if(G.traverse)G.traverse(o=>[o.material,o.customDepthMaterial].flat().forEach(M));else G.forEach(M)}},
+__tira=k=>{{let z={Br}(k);if(!z)return;let A=new Set,Am=new Set,B=new Set,Bm=new Set,fue=[z.G];if(k==="mareny")for(let q of {cor})q[2]===k&&fue.push(q[0]);if(k==="trayecto")for(let e of __ex.filter(e=>["costuras","cavall"].includes(e.k$))){{fue.push(e.G);__ex.splice(__ex.indexOf(e),1);delete window["__"+e.k$]}}for(let q of __mk[k])delete {n["M"]}[q];for(let o of fue){{{Es}.remove(o);__tx(o,A,Am)}}__tx({Es},B,Bm);__tx(Object.values({n["M"]}).filter(m=>m?.isMaterial),B,Bm);
+for(let o of fue)o.traverse(o=>{{o.geometry?.dispose();(o.isInstancedMesh||o.isBatchedMesh)&&o.dispose()}});for(let m of Am)Bm.has(m)||m.dispose();let[i,j]=__ids[k];for(let t of A)!B.has(t)&&t.id>i&&t.dispose();__txs=__txs.filter(t=>t.id<i||t.id>j||B.has(t)||t.dispose());
+{ZP}[k]=null;if(k==="mareny"){mar}=null;else if(k==="muntanyeta"){mun}=null;else {tra}=null;{cor}={cor}.filter(q=>q[0]!==z.sur&&q[0]!==z.este&&!fue.includes(q[0]));let f={mapa}.Z[k];if(f){{for(let q of[...f.sit,...f.calles])q.e.remove();delete {mapa}.Z[k]}}delete window["__"+k];{n["Go"]}&&({n["Go"]}.ins=null);{n["S4"]}.fin={n["S4"]}.baj=null;{n["lh"]}="";{Io}({Zk});console.log("zona suelta",k)}},
+__sobra=()=>{{let{{x,y}}={P},k={Zk};return{{trayecto:k==="sueca"?y<600:k==="mareny"?x>{ZLm}+1100:k==="muntanyeta"&&y>4200,mareny:k==="sueca"||k==="muntanyeta"||k==="trayecto"&&x<{ZLm}-2300,muntanyeta:k==="sueca"||k==="mareny"||k==="trayecto"&&(y<2200||x>900)}}}},
+__limpia=ya=>{{if({mapa}?.arriba&&!ya||Object.keys({ZP}).some(k=>{ZP}[k]&&k!==ya&&!{Br}(k)))return;let s=__sobra(),h=performance.now();for(let k in s){{if(!s[k]||!{Br}(k)||k==={Zk}||k===ya||k==={mapa}?.z){{__sob[k]=0;continue}}__sob[k]||=h;if(ya||h-__sob[k]>5e3)__tira(k)}}}};'''.replace('\n','')
+    s=uno(s,'var __ex=[],',js+'var __ex=[],')
+    # el arbolado «actual» lo deja apuntado cada zona al crearse: se devuelve el de Sueca, que si no la zona soltada seguiría en memoria
+    bos=re.search(r'bosque:\(\)=>([\w$]+)\}\)',s)[1]
+    # al pedir una zona se sueltan antes las que sobran; y cada textura nueva se apunta a la zona que la crea
+    s=una(s,r'([\w$]+)=n=>'+k(ZP)+r'\[n\]\?\?=\(async\(\)=>\{try\{let t=await ([\w$]+)\(n,(\{M:[^{}]*\})\);',lambda m:f'{m[1]}=n=>{ZP}[n]??=(async()=>{{try{{__limpia(n);let i$=new {Tx}().id;__bos??={bos};let K$=new Set(Object.keys({n["M"]})),t=await {m[2]}(n,{m[3]});__ids[n]=[i$,new {Tx}().id];__mk[n]=Object.keys({n["M"]}).filter(q=>!K$.has(q));{bos}=__bos;')
+    # lo que sólo se hace la primera vez: cortar el suelo de Sueca por la frontera y apuntar los choques
+    s=una(s,r'n==="trayecto"\)\{for\(let e of ([\w$]+\([\w$]+\.G\))\)',lambda m:f'n==="trayecto"){{for(let e of __col.has(n)?[]:{m[1]})')
+    s=una(s,k(mar)+r'&&([\w$]+)\('+k(mar)+r'\),',lambda m:f'{mar}&&!{mar}.cor$&&({mar}.cor$=1,{m[1]}({mar})),')
+    s=una(s,r'n==="mareny"&&'+k(tra)+r'&&([\w$]+)\(t\)',lambda m:f'n==="mareny"&&{tra}&&(t.cor$=1,{m[1]}(t))')
+    s=una(s,k(n['qS'])+r'\(t\.col\),',lambda m:f'__col.has(n)||(__col.add(n),{n["qS"]}(t.col)),')
+    # la Muntanyeta también se pide al acercarse por el camino, y la carretera al volver
+    s=una(s,k(Zk)+r'==="trayecto"&&'+k(P)+r'\.x>'+k(ZLm)+r'-1500&&([\w$]+)\("mareny"\)\)',lambda m:f'{m[0][:-1]},({Zk}==="trayecto"&&{P}.x<700&&{P}.y>2700)&&{m[1]}("muntanyeta"),{Zk}==="muntanyeta"&&{P}.y<4120&&{m[1]}("trayecto"),__limpia())')
+    com=re.search(r'window\.__comun=\{[^{}]*\}',s)[0]
+    return f'await (async()=>{{{n["Qm"]}("piezas");{n["Q3"]}("#car").textContent="Montando los puentes y el polideportivo\u2026";{com};window.__exa={exa};await __pieza(["poli","tunels","ponts","coche"])}})(),',s
 ver={}
 for p in ('poli.js','costuras.js','cavall.js','tunels.js','ponts.js','coche.js'):
     ruta=os.path.join(W,p)
@@ -96,6 +147,8 @@ for(let [k,v] of {repr([[k,v] for k,v in ver.items() if k[0]!='#'])})try{{await 
 {n["Go"]}&&({n["Go"]}.ins=null);{n["S4"]}.fin={n["S4"]}.baj=null;
 try{{let o={{...{n["P"]}}},L=[];for(let [z,x,y,w] of mini?[]:[["sueca",430,1560,-.8],["trayecto",500,1801,-.5],["trayecto",-14,3255,.2],["mareny",3811,4973,3.3],["mareny",4504,4892,-1.15],["muntanyeta",-668,4268,-.55]]){{{n["Em"]}(x,y,w,.06);let g=z==="sueca"?null:{n["br"]}(z)?.G;for(let G of [g,...__ex.map(e=>e.G)])G?.traverse(m=>{{if(m.isMesh&&m.frustumCulled){{m.frustumCulled=!1;L.push(m)}}}});{n["VS"]}(.016);L.forEach(m=>m.frustumCulled=!0);L=[];await new Promise(r=>setTimeout(r))}}{n["Em"]}(o.x,o.y,o.yaw,o.pit);{n["VS"]}(.016)}}catch(e){{console.error(e)}}
 {n["lh"]}="";{n["Io"]}({n["y5"]})}})(),'''.replace('\n','')
+    n['carga']=carga
+    if n['pre']: carga,s=movil(s,n,ver)
     # 5. el mapa busca el encuadre desde arriba: si empieza bajo y hay sitios lejos (el polideportivo),
     #    alguno queda detrás de la cámara, el ajuste diverge y no se ve nada
     s,c=re.subn(r'=this\.ext\?\{x:([\w$]+)\.reduce\([^{}]*,d:1800\}:\{x:60,y:170,d:400\}',
@@ -108,6 +161,7 @@ try{{let o={{...{n["P"]}}},L=[];for(let [z,x,y,w] of mini?[]:[["sueca",430,1560,
     open(os.path.join(W,f),'w',encoding='utf8').write(s)
     ver['#'+f]=hashlib.md5(s.encode()).hexdigest()[:8]
 h=subprocess.run(['git','-C',W,'show',f'{BASE}:index.html'],capture_output=True,check=True).stdout.decode()
+h=uno(h,"'sueca-arranque'","'sueca-arranque-2'") # los cierres de la versión anterior no cuentan
 h=uno(h,'m/app.js?v=0945c532','m/app.js?v='+ver['#m/app.js']); h=uno(h,"'app.js?v=8ceb3bd3'","'app.js?v="+ver['#app.js']+"'")
 if 'coche' in ver:
     h=uno(h,'<dd>Andar o correr</dd>','<dd>Andar o correr</dd><dt><kbd>F</kbd></dt><dd>Coger el coche o bajar. W acelera, S frena</dd>')
