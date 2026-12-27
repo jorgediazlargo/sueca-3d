@@ -14,7 +14,7 @@
 | Motor | three.js 0.170 | MIT |
 | Modelado del interior de Sant Pere | [Bob](https://github.com/Bndrwe/bob) 1.0.2, © 2026 Andrew. Solo se usa para fabricar las piezas; el programa no lo lleva dentro | MIT |
 
-Las demás texturas (adoquín, sillares, madera, hojas…) las generan `scripts/texturas.py`, `scripts/texturas_suelo.py`, `scripts/texturas_norte.py` y `scripts/texturas_parque.py`; no salen de ninguna foto. Las de foto las prepara `scripts/texturas_fotos.py`, que les deja el tono medio que ya tenían: el color de cada casa lo pone su ficha. No hay dentro ninguna imagen, textura ni geometría de Google Maps ni de Street View.
+Las demás texturas (sillares, madera, hojas…) las generan `scripts/texturas.py`, `scripts/texturas_suelo.py`, `scripts/texturas_norte.py` y `scripts/texturas_parque.py`; no salen de ninguna foto. Las de foto las prepara `scripts/texturas_fotos.py`, que les deja el tono medio que ya tenían: el color de cada casa lo pone su ficha. No hay dentro ninguna imagen, textura ni geometría de Google Maps ni de Street View.
 
 ## Qué está basado en qué
 
@@ -56,7 +56,7 @@ Las demás texturas (adoquín, sillares, madera, hojas…) las generan `scripts/
 - **Muntanyeta, inventado:** especie de cada árbol (deducida del color y la altura), matas, hierba, arroz, cañas y rocas sueltas; fachadas de las casas del pie; perfil de las montañas del fondo entre las cumbres reales; algunos faroles y macetas; tema de dos azulejos y de dos ventanas; hojas de la puerta de la sacristía y del coro; pila de agua bendita y textos pequeños. La cueva es una boca simplificada, sin interior.
 - **Fotos de la ermita y del monte consultadas** (Wikimedia Commons, CC BY-SA; sólo se han mirado, no hay ninguna en la web): Enrique Íñiguez Rodríguez (Qoan), Joanbanjo, Vicenç Salvador Torres Guerola, Carolina Latorre Canet, Pauet 05, Ximo Torres, Hector Gimeno y 19Tarrestnom65.
 - **Puertas, contenedores, solar de la palmera y edificio de la esquina norte de la Punta, mirando la calle (22-12-2026):** los modelos de puerta y garaje, los contenedores y papeleras, el solar con tapia baja y palmera y el edificio de la esquina con el parque se modelaron a ojo a la vista de Street View, encima del Catastro y del LiDAR. No se ha copiado ninguna imagen, textura, rótulo ni medida de Google, y las capturas no están en el programa ni en este repositorio. Medidas aproximadas. Donde no se distinguía la puerta, el modelo se reparte solo y es inventado, como también el color exacto de los contenedores, los hierbajos del solar y la azotea del edificio
-- **Coches y mapa:** los modelos de coche son genéricos, sin marca. El mapa pequeño y la vista desde arriba se dibujan con el propio 3D; la idea del mapa para saltar de sitio es de bikearoundnyc.com, sin copiar código ni recursos
+- **Coches y mapa:** los coches y las motos son modelos hechos a mano por sus autores (tabla «Coches y motos»); el sitio, el color y la matrícula de cada uno son inventados. Las marcas que se ven son de sus dueños y no tienen relación con esta web. El mapa pequeño y la vista desde arriba se dibujan con el propio 3D; la idea del mapa para saltar de sitio es de bikearoundnyc.com, sin copiar código ni recursos
 - **La Punta y alrededor del parque, inventado:** los laterales a calles que no se miraron (llevan el color y el material de su casa, con huecos repartidos por igual), qué persianas están bajadas, el dibujo de puertas y rejas, y la correspondencia exacta de las casas del Carrer de les Escoles Carrasquer, que es aproximada. Los rótulos (Pastisseria, Forn, Clínica Dental, English, Immobiliària, Mobles) recuerdan el tipo de tienda que se ve en las vistas, sin copiar logotipos; pueden haber cambiado
 - **Vías y estación, medidas y con fotos (23-12-2026):** eje, anchura y altura de las tres vías, andenes, marquesina, pasarela con sus rampas, valla y edificios del otro lado, con el LiDAR del IGN (2015), la ortofoto PNOA, el Catastro y OpenStreetMap; formas y colores, con las fotos de Commons de abajo y mirando la calle en Street View (sin copiar imágenes ni geometría). La fábrica de ladrillo («Magatzem Antic») sigue sus fotos y su planta; el número y el tamaño de sus huecos es aproximado
 - **Vías y estación, aproximado o inventado:** el tren parado (genérico, sin marcas ni matrícula), los horarios de las pantallas, los textos de los carteles, el sitio exacto de bancos, papeleras, farolas, señales y postes, los coches aparcados, las hierbas, el letrero borrado de las naves y las fachadas de detrás. La valla color teja y la barandilla azul son las de hoy; en las fotos de 2015 la barandilla era blanca
@@ -409,3 +409,52 @@ El autor de cada una figura en su ficha de Commons.
 | [Sueca 06b.jpg](https://commons.wikimedia.org/wiki/File:Sueca_06b.jpg) | CC0 |
 | [Sueca 69.jpg](https://commons.wikimedia.org/wiki/File:Sueca_69.jpg) | CC BY-SA 4.0 |
 | [Parc de l'estació 7 1.14.1.jpg](https://commons.wikimedia.org/wiki/File:Parc_de_l%27estaci%C3%B3_7_1.14.1.jpg) | CC BY-SA 4.0 |
+
+## Coches y motos
+
+Modelos de Sketchfab con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Están modificados: menos triángulos, sólo lo que se ve desde la calle, otros materiales y colores, y matrículas inventadas (`scripts/coches/`).
+
+| Modelo | Autor | Título original |
+|---|---|---|
+| Fiat Punto GT (1995) | Karol Miklas | [(FREE) 1995 Fiat Punto GT](https://sketchfab.com/3d-models/48db6facb4b64e99b60f36b8c01185e1) |
+| Renault/Dacia Logan (2004) | Denis Petrushin | [Renault Logan 2004](https://sketchfab.com/3d-models/e4f9463f6e004b90bb977d12f6375b9c) |
+| Fiat Ducato furgón (2014) | razor24 | [2014 Fiat Ducato](https://sketchfab.com/3d-models/8a651ad182414bb0a8b6c6d8d5bd7c01) |
+| Hyundai Tucson (2015) | razor24 | [2015 Hyundai Tucson](https://sketchfab.com/3d-models/7674a3bd168a451daf73fc0a33d39589) |
+| Dacia Duster (2011) | razor24 | [2011 Dacia (Renault) Duster](https://sketchfab.com/3d-models/30bc2e09de66426bb67be72c95fa2476) |
+| Peugeot 405 GLX (1994) | Mehrdad995 | [1994 Peugeot 405 GLX (facelift version)](https://sketchfab.com/3d-models/b9b69099434c45bdb3265417dd720752) |
+| Nissan Micra K14 (2017) | Nissan France | [- NISSAN MICRA -](https://sketchfab.com/3d-models/66aa00a8fd2c44498d1541c399df3673) |
+| Audi A4 Avant B5 (1999) | Tomaso | [Audi A4 B5.5 Avant](https://sketchfab.com/3d-models/2f6aea1435bd4ad093146c019c8e0fb6) |
+| Volkswagen Golf IV R32 (2002) | Nick Broad | [Golf R32](https://sketchfab.com/3d-models/8171332b39be45e896a7fdf3c3e66354) |
+| Nissan Micra K11 (años 90) | Atlas | [Nissan Micra](https://sketchfab.com/3d-models/7b23a6f6c4494647ae613963d21da89f) |
+| Nissan Juke (2011) | AlaPasta | [Nissan Juke 2011](https://sketchfab.com/3d-models/d0649b08bdaf4348a8dffcfb8e27bab5) |
+| Fiat Uno, versión de 2001 | B.M.A | [Fiat Uno 2001](https://sketchfab.com/3d-models/cf685e42e7b54f348f6d5c145f1175dc) |
+| Mazda 323F BG (primeros 90) | solo.grafika | [Mazda 323F BG](https://sketchfab.com/3d-models/d13337221e2348c796270385e18cff6c) |
+| Skoda Felicia (1998) | SimonStrikesBack | [Skoda Felicia (1998 Facelift)](https://sketchfab.com/3d-models/346c9d3fcbaf4e84a8b443041239b3ad) |
+| Volkswagen Passat B5.5 berlina (2004) | I3D | [Volkswagen Passat](https://sketchfab.com/3d-models/480c0793f02b43d78b0d0c4a0eb6acb6) |
+| Mercedes Sprinter de pasajeros (2006-2013) | kuwalol93 | [Mercedes Sprinter Passenger](https://sketchfab.com/3d-models/d3029b62317c4956bd0a28140ffef83d) |
+| Vespa 50 Special azul | AlessioPassera | [Vespa 50 Special scooter](https://sketchfab.com/3d-models/dcaddcc9fdb54ebe88785c425069044e) |
+| Vespa 50 Special roja | danilo2222255 | [Vespa 50 Special](https://sketchfab.com/3d-models/8707749514974d7b931744a4a740a200) |
+
+## Fotos de asfalto, aceras y tapas
+
+Materiales con licencia [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Los prepara `scripts/texturas_calle.py` para las calles del pueblo y `scripts/texturas_suelos_fotos.py` para la plaza y las calles hechas a mano, que conservan su despiece dibujado. Dónde hay cada grieta, parche o tapa, y qué baldosa lleva cada acera, es inventado.
+
+| Foto | Web | Autor |
+|---|---|---|
+| [asphalt_04](https://polyhaven.com/a/asphalt_04) | Poly Haven | Jenelle van Heerden, Sergej Majboroda |
+| [Asphalt031](https://ambientcg.com/view?id=Asphalt031) | ambientCG | ambientCG (Lennart Demes) |
+| [Asphalt023L](https://ambientcg.com/view?id=Asphalt023L) | ambientCG | ambientCG (Lennart Demes) |
+| [asphalt_02](https://polyhaven.com/a/asphalt_02) | Poly Haven | Rob Tuytel |
+| [Asphalt022](https://ambientcg.com/view?id=Asphalt022) | ambientCG | ambientCG (Lennart Demes) |
+| [aerial_asphalt_01](https://polyhaven.com/a/aerial_asphalt_01) | Poly Haven | Rob Tuytel |
+| [AsphaltDamageSet001](https://ambientcg.com/view?id=AsphaltDamageSet001) | ambientCG | ambientCG (Lennart Demes) |
+| [AsphaltDamage001](https://ambientcg.com/view?id=AsphaltDamage001) | ambientCG | ambientCG (Lennart Demes) |
+| [ManholeCover009](https://ambientcg.com/view?id=ManholeCover009) | ambientCG | ambientCG (Lennart Demes) |
+| [ManholeCover011](https://ambientcg.com/view?id=ManholeCover011) | ambientCG | ambientCG (Lennart Demes) |
+| [concrete_floor_03](https://polyhaven.com/a/concrete_floor_03) | Poly Haven | Rob Tuytel, Matterfield |
+| [gravel_concrete](https://polyhaven.com/a/gravel_concrete) | Poly Haven | Dario Barresi, Charlotte Baglioni |
+| [concrete_floor_worn_02](https://polyhaven.com/a/concrete_floor_worn_02) | Poly Haven | Dimitrios Savva |
+| [square_tiles](https://polyhaven.com/a/square_tiles) | Poly Haven | Charlotte Baglioni |
+| [concrete_pavement_02](https://polyhaven.com/a/concrete_pavement_02) | Poly Haven | Charlotte Baglioni |
+| [concrete_pavement](https://polyhaven.com/a/concrete_pavement) | Poly Haven | Charlotte Baglioni |
+| [square_concrete_pavers](https://polyhaven.com/a/square_concrete_pavers) | Poly Haven | Amal Kumar |
