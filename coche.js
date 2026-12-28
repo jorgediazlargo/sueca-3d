@@ -6,9 +6,18 @@ const RAD=.88,EJES=[1.25,0,-1.25],BAT=2.6,LAR=3;
 function crea({M,J}){ // J: lo que presta el juego
   const T=window.__comun.three,G=new T.Group;G.name='coche';const{P,man}=J;
   const caja=new T.Group;caja.visible=false;G.add(caja);
-  {const O=window.__comun['./obra.js'].Obra,C=window.__comun['./coches.js'],o=new O;C.modelo(o,1,0);C.contacto(o);const g=o.malla(M),bl=new T.Color(.40,.022,.02),I=new T.Matrix4;
+  {const O=window.__comun['./obra.js'].Obra,C=window.__comun['./coches.js'],o=new O;C.modelo(o,1,0);C.contacto(o,1);const g=o.malla(M),bl=new T.Color(.40,.022,.02),I=new T.Matrix4;
     // malla de una sola copia: así el color de la pintura entra igual que en los aparcados
     for(const m of[...g.children])if(m.isMesh){const i=new T.InstancedMesh(m.geometry,m.material,1);i.setMatrixAt(0,I);i.setColorAt(0,m.name==='sombracoche'?new T.Color(1,1,1):bl);i.name=m.name;i.castShadow=false;i.receiveShadow=true;i.frustumCulled=false;i.userData.filtro=()=>true;/* el juego descarta las copias por su posición y ésta se mueve con el grupo */caja.add(i)}}
+  // Sombra al sol. El mapa de sombras sólo se rehace cada tantos metros (rehacerlo a cada cuadro frenaría la partida) y el coche va por delante, así que la suya se dibuja aparte: el contorno de la carrocería proyectado en el suelo, y sólo donde da el sol
+  const PRO=[],SOM=(()=>{const O=window.__comun['./obra.js'].Obra,C=window.__comun['./coches.js'],o=new O,ya=new Set;C.modelo(o,1,3);const p=[...o.c.values()][0].p;for(let i=0;i<p.length;i+=3){const k=[p[i],p[i+1],p[i+2]].map(v=>Math.round(v*16)).join();if(!ya.has(k)){ya.add(k);PRO.push([p[i],Math.max(0,p[i+1]),p[i+2]])}}
+    const N=160,g=new T.BufferGeometry;g.setAttribute('position',new T.BufferAttribute(new Float32Array(N*3),3).setUsage(T.DynamicDrawUsage));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(N*3).map((_,i)=>i%3===1?1:0),3));g.setAttribute('fu',new T.BufferAttribute(new Float32Array(N).map((_,i)=>i&1?0:1),1));g.setIndex(new T.BufferAttribute(new Uint16Array(N*6),1).setUsage(T.DynamicDrawUsage));
+    const m=new T.ShadowMaterial({transparent:true,blending:T.MultiplyBlending,depthWrite:false,fog:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-6});m.onBeforeCompile=s=>{s.vertexShader='attribute float fu;varying float vFu;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvFu=fu;');s.fragmentShader='varying float vFu;\n'+s.fragmentShader.replace(/gl_FragColor = [^;]*;/,'gl_FragColor=vec4(mix(vec3(1.),vec3(.25,.30,.40),getShadowMask()*smoothstep(0.,1.,vFu)),1.);')};
+    const q=new T.Mesh(g,m);q.name='sombracoche';q.receiveShadow=true;q.castShadow=false;q.frustumCulled=false;caja.add(q);return q})(),_d=new T.Vector3,_q=new T.Quaternion;
+  function sombra(){const d=_d.copy(window.__comun['./mat.js'].U.solW.value);SOM.visible=d.y>.02;if(!SOM.visible)return;d.applyQuaternion(_q.copy(caja.quaternion).invert());const y=Math.max(.12,d.y),a=d.x/y,b=d.z/y,L=PRO.map(p=>[p[0]-a*p[1],p[2]-b*p[1]]).sort((p,q)=>p[0]-q[0]||p[1]-q[1]);
+    const cr=(o,p,q)=>(p[0]-o[0])*(q[1]-o[1])-(p[1]-o[1])*(q[0]-o[0]),me=L=>{const r=[];for(const p of L){while(r.length>1&&cr(r[r.length-2],r[r.length-1],p)<=1e-4)r.pop();r.push(p)}r.pop();return r},H=[...me(L),...me(L.reverse())],n=Math.min(79,H.length),P=SOM.geometry.attributes.position,X=SOM.geometry.index;
+    for(let i=0;i<n;i++){const p=H[i],u=H[(i+n-1)%n],v=H[(i+1)%n];let x=v[1]-u[1],z=u[0]-v[0];const l=Math.hypot(x,z)||1;x/=l;z/=l;P.setXYZ(i*2,p[0]-x*.05,.02,p[1]-z*.05);P.setXYZ(i*2+1,p[0]+x*.05,.02,p[1]+z*.05)}
+    let k=0;for(let i=0;i<n;i++){const j=(i+1)%n;for(const q of[i*2,j*2,i*2+1,i*2+1,j*2,j*2+1])X.setX(k++,q)}for(let i=1;i<n-1;i++)for(const q of[0,i*2+2,i*2])X.setX(k++,q);SOM.geometry.setDrawRange(0,k);P.needsUpdate=X.needsUpdate=true}
   // estado: rum es el rumbo con el criterio del juego (0 = norte, crece hacia la izquierda)
   const A={x:0,y:0,niv:0,rum:0,v:0,z:0,cab:0,ala:0,vol:0,hay:false};let on=false,quieto=9,ant=0,camD=6.2,camB=0,son=null,choque=0,obs=null;
   const adel=()=>[-Math.sin(A.rum),Math.cos(A.rum)];
@@ -38,7 +47,7 @@ function crea({M,J}){ // J: lo que presta el juego
   // en el límite de lo pisable el coche resbala a lo largo en vez de clavarse
   function resbala(dx,dy){const l=Math.hypot(dx,dy);if(l<1e-5)return false;for(const a of[.12,-.12,.3,-.3,.6,-.6]){const c=Math.cos(a),s=Math.sin(a);if(mueve((dx*c-dy*s)*.8,(dx*s+dy*c)*.8,a*.35)<9)return true}return false}
   function altura(){const u=-Math.sin(A.rum),v=Math.cos(A.rum),n=(a,b)=>J.pisa(a,b,J.niv(a,b,A.niv)??A.niv).y,d=n(A.x+u*1.3,A.y+v*1.3),t=n(A.x-u*1.3,A.y-v*1.3),i=n(A.x-v*.7,A.y+u*.7),r=n(A.x+v*.7,A.y-u*.7);return[(d+t+i+r)/4,Math.atan2(d-t,2.6),Math.atan2(r-i,1.4)]}
-  function pinta(){caja.position.set(A.x,A.z,-A.y);caja.rotation.set(0,A.rum+Math.PI/2,0,'YZX');caja.rotation.z=A.cab;caja.rotation.x=-A.ala;caja.updateMatrixWorld(true)}
+  function pinta(){caja.position.set(A.x,A.z,-A.y);caja.rotation.set(0,A.rum+Math.PI/2,0,'YZX');caja.rotation.z=A.cab;caja.rotation.x=-A.ala;sombra();caja.updateMatrixWorld(true)}
   window.__cocheEst=A; // para las pruebas
   // --- botón y velocímetro
   const css=document.createElement('style');css.textContent=`#bcoche,#kmh{display:none}.jugando #bcoche{display:flex;align-items:center;gap:8px;position:fixed;right:18px;bottom:18px;height:44px;padding:0 14px;border:0;border-radius:22px;background:#1a141090;color:#fbf6ea;font:600 14px "Avenir Next",Avenir,"Segoe UI",sans-serif;z-index:2;cursor:pointer}

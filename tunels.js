@@ -206,11 +206,13 @@ async function crea({es,movil,J,pausa=()=>{}}){
 
   // ===== el suelo de encima: huecos, coches aparcados que caen en ellos y sus choques
   let nr=0;const L=[];es.updateMatrixWorld?.();let ce=null;es.traverse(o=>{if(o.userData?.cerca?.coches)ce=o.userData.cerca;if(o.isMesh&&!o.isInstancedMesh&&!o.isBatchedMesh&&!o.material.isShaderMaterial&&!/^(tunels|ponts|lote|desgaste|pueblo-aceras)/.test(o.name)&&o.geometry.attributes.position)L.push(o)});for(const o of L){nr+=recorta(o);await pausa()}COD=new Map;await pausa();
-  const fuera=[];if(ce?.coches?.V)for(const v of ce.coches.V){const d=v.x0??v[0],e=v.y0??v[1];if(zona(d,e)&&[-2.1,-1.05,0,1.05,2.1].some(k=>hueco(d+Math.cos(v[2])*k,e+Math.sin(v[2])*k,1.05))){fuera.push([d,e]);v.x0=d;v.y0=e;v[0]=v[1]=1e7}}
+  // en una rampa que ya baja, un coche llano se quedaría en el aire
+  const cae=(x,y,u,v)=>[-1.6,0,1.6].some(k=>nivel(x+u*k,y+v*k)<-.05);
+  const fuera=[];if(ce?.coches?.V)for(const v of ce.coches.V){const d=v.x0??v[0],e=v.y0??v[1];if(zona(d,e)&&(cae(d,e,Math.cos(v[2]),Math.sin(v[2]))||[-2.1,-1.05,0,1.05,2.1].some(k=>hueco(d+Math.cos(v[2])*k,e+Math.sin(v[2])*k,1.05)))){fuera.push([d,e]);v.x0=d;v.y0=e;v[0]=v[1]=1e7}}
   if(ce)ce.ux=1e9;
   // los de la zona de la plaza y la estación son copias instanciadas que se rehacen al andar: las que caen en el hueco se mandan bajo tierra
   const niv=new Set;es.traverse(o=>{if(o.isInstancedMesh&&o.userData.niv&&/coche|sombra3/.test(o.name))niv.add(o.userData.niv)});
-  const mal=(a,o)=>{const x=a[o+12],y=-a[o+14];if(!zona(x,y))return false;const l=Math.hypot(a[o],a[o+2])||1;if(![-2.1,-1.05,0,1.05,2.1].some(k=>hueco(x+a[o]/l*k,y-a[o+2]/l*k,1.05)))return false;fuera.some(f=>Math.hypot(f[0]-x,f[1]-y)<.5)||fuera.push([x,y]);return true};
+  const mal=(a,o)=>{const x=a[o+12],y=-a[o+14];if(!zona(x,y))return false;const l=Math.hypot(a[o],a[o+2])||1;if(!cae(x,y,a[o]/l,-a[o+2]/l)&&![-2.1,-1.05,0,1.05,2.1].some(k=>hueco(x+a[o]/l*k,y-a[o+2]/l*k,1.05)))return false;fuera.some(f=>Math.hypot(f[0]-x,f[1]-y)<.5)||fuera.push([x,y]);return true};
   for(const v of niv){for(let i=0;i<v.n;i++)if(mal(v.m,i*16))v.m[i*16+13]=-500;if(v.tun)continue;v.tun=true;const set=v.m.set;v.m.set=function(a,o=0){set.call(this,a,o);if(a.length===16&&mal(a,0))this[o+13]=-500}}
   await pausa();let nq=0;const limpia=(M,f)=>{for(const[k,l]of M||[]){const q=l.filter(f);if(q.length!==l.length){nq+=l.length-q.length;l.length=0;l.push(...q)}}};
   if(J){limpia(J.circ,c=>c.alt||!zona(c[0],c[1])||!(hueco(c[0],c[1],Math.min(.3,c[2]))||fuera.some(f=>Math.hypot(f[0]-c[0],f[1]-c[1])<1.7&&c[2]>.6&&c[2]<1.1)));limpia(J.segs,s=>s.alt||!zona(s[0],s[1])||![.1,.5,.9].some(t=>hueco(li(s[0],s[2],t),li(s[1],s[3],t),-.1)))}
