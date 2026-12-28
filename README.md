@@ -10,6 +10,7 @@ Al entrar se elige por dónde empezar (Sueca, la Muntanyeta dels Sants, El Maren
 - `app.js` y `d/`: el programa y las fotos y datos de Sueca para el ordenador. `m/`: lo mismo para el móvil, que además suelta las zonas que quedan atrás.
 - `mareny.js`, `trayecto.js` (la carretera) y `muntanyeta.js`: las otras zonas.
 - `pavello.js` (Pavelló Cobert), `poli.js` (polideportivo), `tunels.js` (pasos por debajo de la vía), `ponts.js` (puentes sobre la vía), `costuras.js` (juntas de la carretera), `cavall.js` (Camí del Cavall), `coche.js` (el coche, tecla F) y `santpere.js` (interior de la iglesia de Sant Pere): piezas que se cargan con su zona o al acercarse.
+- `alrededores.js`: los campos de alrededor de Sueca, sus árboles, el horizonte y la N-332. Se baja al final, después del pueblo.
 - `i/`: las fotos de la pantalla de elegir, sacadas del propio juego.
 
 `?zona=sueca`, `muntanyeta`, `mareny`, `rei` o `trayecto` entra directamente; `?movil=1` o `0` fuerza la versión. Fuentes, licencias y qué es real o inventado: [CREDITOS.md](CREDITOS.md).
