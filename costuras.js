@@ -8,7 +8,7 @@ const rd=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),q=t=>t*t*(3-2*t),f=q(x-i)
 const sua=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
 const dentro=(P,x,y)=>{let d=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[a,b]=P[i],[c,e]=P[j];if(b>y!==e>y&&x<(c-a)*(y-b)/(e-b)+a)d=!d}return d};
 
-function crea({es}){
+async function crea({es,pausa=()=>{}}){
   const T=window.__comun.three,G=new T.Group;G.name='costuras';
   const col=h=>new T.Color(h),mez=(a,b,t)=>a.clone().lerp(b,t);
   // altura del suelo de las zonas en un punto
@@ -25,21 +25,21 @@ function crea({es}){
   const malla=(p,n,c,k,m,nom,uv)=>{const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('normal',new T.Float32BufferAttribute(n,3));g.setAttribute('color',new T.Float32BufferAttribute(c,k));g.setAttribute('uv',new T.Float32BufferAttribute(uv||new Array(p.length/3*2).fill(0),2));const o=new T.Mesh(g,m);o.name=nom;o.receiveShadow=true;G.add(o);return o};
   // rejilla de suelo: f(x,y) da color y opacidad
   const S={p:[],n:[],c:[],u:[]};
-  const rejilla=(x0,x1,y0,y1,px,py,f,z)=>{const nx=Math.round((x1-x0)/px),ny=Math.round((y1-y0)/py),V=[];for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){const x=x0+(x1-x0)*i/nx,y=y0+(y1-y0)*j/ny,[c,a]=f(x,y);V.push([x,z===undefined&&a>0?alt(x,y)+.006:z??-.13,-y,c.r,c.g,c.b,a])}
+  const rejilla=async(x0,x1,y0,y1,px,py,f,z)=>{const nx=Math.round((x1-x0)/px),ny=Math.round((y1-y0)/py),V=[];for(let j=0;j<=ny;j++,await pausa())for(let i=0;i<=nx;i++){const x=x0+(x1-x0)*i/nx,y=y0+(y1-y0)*j/ny,[c,a]=f(x,y);V.push([x,z===undefined&&a>0?alt(x,y)+.006:z??-.13,-y,c.r,c.g,c.b,a])}
     for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const a=j*(nx+1)+i,q=[a,a+1,a+nx+2,a,a+nx+2,a+nx+1];if(q.every(k=>V[k][6]<=0))continue;for(const k of q){const v=V[k];S.p.push(v[0],v[1],v[2]);S.n.push(0,1,0);S.c.push(v[3],v[4],v[5],v[6]);S.u.push(v[0]/1.6,v[2]/1.6)}}};
   const asfP=col(0x776f67),asfC=col(0x5a5350),asfM=col(0x615c5a),verde=col(0x59603a),tierra=col(0x7a6c55),pol=col(0x9a8f80);
 
   // --- Avinguda del Mar, y = 1640: el asfalto de Sueca se funde con el de la carretera y tapa la cuña de tierra
   // junta con los campos: una linde de tierra y hierba en vez de la franja lisa; sobre el camino se aclara y se funde
   const camino=col(0x94856f);
-  rejilla(-450,372,1636.5,1642.5,1.5,.5,(x,y)=>{if(x>369.6&&y<1640)return[tierra,0];const b=rd(x*.35,y*.6),v=sua(.4,.7,rd(x*.12+9,y*.25)*.6+b*.4)*(1-sua(362,368,x)),k=sua(341,346,x);return[mez(mez(tierra,verde,v),camino,k*sua(1639.5,1641.8,y)),sua(1636.6+b*2,1638.6+b*1.4,y)*(1-k*sua(1641.9,1642.5,y))]},-.122);
+  await rejilla(-450,372,1636.5,1642.5,1.5,.5,(x,y)=>{if(x>369.6&&y<1640)return[tierra,0];const b=rd(x*.35,y*.6),v=sua(.4,.7,rd(x*.12+9,y*.25)*.6+b*.4)*(1-sua(362,368,x)),k=sua(341,346,x);return[mez(mez(tierra,verde,v),camino,k*sua(1639.5,1641.8,y)),sua(1636.6+b*2,1638.6+b*1.4,y)*(1-k*sua(1641.9,1642.5,y))]},-.122);
   const asf=[[369.4,1638],[371,1643.1],[372.8,1647.5],[384,1643.4],[393.2,1643.6],[399.6,1647.8],[407.9,1648],[403.9,1640],[403,1638]];
   const cunya=[[369.4,1639.9],[370.8,1643.2],[379.5,1639.9]];
-  rejilla(369,409,1640,1648,.5,.5,(x,y)=>{if(!dentro(asf,x,y)&&!dentro(cunya,x,y))return[asfP,0];const t=sua(YS,YS+7,y+rd(x*.4,y*.4)*2-1),c=mez(asfP,asfC,t);return[c,x<381&&y<1644?1:1-t]});
+  await rejilla(369,409,1640,1648,.5,.5,(x,y)=>{if(!dentro(asf,x,y)&&!dentro(cunya,x,y))return[asfP,0];const t=sua(YS,YS+7,y+rd(x*.4,y*.4)*2-1),c=mez(asfP,asfC,t);return[c,x<381&&y<1644?1:1-t]});
   // --- Entrada al Mareny, x = 3480: la calzada pasa de 9,5 a 7,5 m en 16 m, en vez de a escuadra
   const dx=.951,dy=.309,L=16;
   const bordeSur=x=>{const k=sua(XE,XE+L,x),a=4887.55+(x-XE)*dy/dx,b=4889.95+(x-XE)*.315;return a+(b-a)*k};
-  rejilla(XE-.5,XE+L+1,4886,4897,.5,.25,(x,y)=>{const s=bordeSur(x),n=4890.3+(x-XE)*.315;return[asfM,y>s-.01?(1-sua(n,n+.6,y))*(1-sua(XE+L-1,XE+L+1,x)):0]},-.124);
+  await rejilla(XE-.5,XE+L+1,4886,4897,.5,.25,(x,y)=>{const s=bordeSur(x),n=4890.3+(x-XE)*.315;return[asfM,y>s-.01?(1-sua(n,n+.6,y))*(1-sua(XE+L-1,XE+L+1,x)):0]},-.124);
   const o=malla(S.p,S.n,S.c,4,mSuelo,'costuras-suelo',S.u);o.renderOrder=2001;
 
   // --- pintura: línea de borde que acompaña al estrechamiento

@@ -95,7 +95,7 @@ function recorta(m){const T=window.__comun.three,g0=m.userData.sinHueco||m.geome
 const RU=`float tuh(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}float tur(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(tuh(i),tuh(i+vec2(1,0)),f.x),mix(tuh(i+vec2(0,1)),tuh(i+vec2(1,1)),f.x),f.y);}
 float tuj(float x,float w,float f){float d=abs(fract(x+.5)-.5);return(1.-smoothstep(w,w+f,d))*min(1.,2.*w/f+.12);}`;
 const COL={hor:[.40,.385,.355],cor:[.56,.545,.51],asf:[.150,.142,.135],bla:[.62,.61,.58],bal:[.36,.335,.30],rail:[.30,.33,.33],rojo:[.50,.025,.03],luz:[1,.95,.86],tie:[.42,.33,.20],tec:[.34,.33,.31]};
-function crea({es,movil,J}){
+async function crea({es,movil,J,pausa=()=>{}}){
   const T=window.__comun.three,G=new T.Group;G.name='tunels';const col={seg:[],circ:[]};
   const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.9,envMapIntensity:.8,side:T.FrontSide});mat.shadowSide=T.DoubleSide;mat.customProgramCacheKey=()=>'tunels';
   mat.onBeforeCompile=s=>{s.vertexShader='attribute vec3 e;varying vec3 vTe;varying vec2 vTu;varying vec3 vTw;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvTe=e;vTu=uv;vTw=position;');
@@ -135,6 +135,7 @@ function crea({es,movil,J}){
     if(c.tipo==='esc'){const A=c.E[11],D=c.E[13],z=c.y[14]-.012,w=dis(...A)+4.4,e=[...luz(c,c.s[13]),3];cara([[...at(...A,-2.2),z],[...at(...A,w-2.2),z],[...at(...D,w-4.1),z],[...at(...D,-.3),z]],[0,0,1],[[0,0],[w,0],[w,3],[0,3]],COL.bal,e)}
     if(c.tipo==='esc'){const f=s=>{let i=1;while(i<c.E.length-1&&c.s[i]<s)i++;const t=(s-c.s[i-1])/(c.s[i]-c.s[i-1]);return[mz(c.E[i-1][0],c.E[i][0],t),mz(c.E[i-1][1],c.E[i][1],t)]},n=c.ne,h=2.835/n,l=c.le/n;for(let i=0;i<n;i++){const A=f(i*l),D=f((i+1)*l),z=-.115-h*(i+1),e=[...luz(c,i*l),3],w=dis(...A);cara([[...A[0],z],[...A[1],z],[...D[1],z],[...D[0],z]],[0,0,1],[[0,0],[w,0],[w,l],[0,l]],COL.bal,e);cara([[...A[0],z],[...A[1],z],[...A[1],z+h],[...A[0],z+h]],[D[0][0]-A[0][0],D[0][1]-A[0][1],0],[[0,0],[w,0],[w,h],[0,h]],COL.cor,[e[0]*.8,e[1],2]);
         const k=t=>mz(A[0],D[0],t),m=t=>mz(A[1],D[1],t),P=k(i?0:-.3),Q=m(i?0:-.3);cara([[...P,z+h+.004],[...Q,z+h+.004],[...m(.14),z+h+.004],[...k(.14),z+h+.004]],[0,0,1],[[0,0],[1,0],[1,1],[0,1]],COL.hor,[e[0],e[1],2])}}};
+  await pausa();
   // --- muros. L: puntos {x,y,b: pie, cub, e}; lado: +1 si el terreno queda a la izquierda del sentido de L, -1 a la derecha
   const PET=.5,BAR=.95;
   const enOtro=(x,y,c)=>bajo(x,y,-.05).some(q=>q.c!==c&&q.cub);
@@ -197,20 +198,21 @@ function crea({es,movil,J}){
   poste(286.3,216.8,[-.2,-.98],'4,5 m');poste(366.2,447.4,[.44,.9],'4,5 m');
   // --- lámparas en el techo
   for(const[c,b,F]of[[mar,ob.mar,[.5]],[marp,ob.mar,[.5]],[ron,ob.ron,[.27,.73]],[ronp,ob.ron,[.5]]]){B=b;const s0=c.s[c.cub[0]],s1=c.s[c.cub[1]];for(let s=Math.ceil((s0+2)/6)*6;s<s1-1;s+=6){let i=1;while(c.s[i]<s)i++;const t=(s-c.s[i-1])/(c.s[i]-c.s[i-1]);for(const f of F){const p=mz(mz(c.E[i-1][0],c.E[i-1][1],f),mz(c.E[i][0],c.E[i][1],f),t),q=mz(c.E[i-1][0],c.E[i-1][1],f),r=mz(c.E[i][0],c.E[i][1],f),l=dis(q,r),u=[(r[0]-q[0])/l*.65,(r[1]-q[1])/l*.65];caja([p[0]-u[0],p[1]-u[1]],[p[0]+u[0],p[1]+u[1]],.2,c.te-.09,c.te+.01,COL.luz,[1,3.2,2])}}}
+  await pausa();
   // --- mallas
   for(const k in ob){const b=ob[k],g=new T.BufferGeometry;for(const[n,q,z]of[['position','p',3],['normal','n',3],['uv','u',2],['color','c',3],['e','e',3]])g.setAttribute(n,new T.Float32BufferAttribute(b[q],z));g.setIndex(b.i);const m=new T.Mesh(g,mat);m.name='tunels-'+k;m.castShadow=m.receiveShadow=true;G.add(m)}
   {const c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d');[['3 m',64],['4,5 m',192]].forEach(([t,cx])=>{x.fillStyle='#c8101c';x.beginPath();x.arc(cx,64,63,0,7);x.fill();x.fillStyle='#f4f2ec';x.beginPath();x.arc(cx,64,48,0,7);x.fill();x.fillStyle='#141414';x.font=`bold ${t.length>3?27:34}px Arial`;x.textAlign='center';x.textBaseline='middle';x.fillText(t,cx,66);for(const s of[-1,1]){x.beginPath();x.moveTo(cx-9,64+s*40);x.lineTo(cx+9,64+s*40);x.lineTo(cx,64+s*25);x.fill()}});
     const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;mPin.map=t;const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(SE.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(SE.n,3));g.setAttribute('uv',new T.Float32BufferAttribute(SE.u,2));g.setIndex(SE.i);const m=new T.Mesh(g,mPin);m.name='tunels-senals';m.receiveShadow=true;G.add(m)}
 
   // ===== el suelo de encima: huecos, coches aparcados que caen en ellos y sus choques
-  let nr=0;const L=[];es.updateMatrixWorld?.();let ce=null;es.traverse(o=>{if(o.userData?.cerca?.coches)ce=o.userData.cerca;if(o.isMesh&&!o.isInstancedMesh&&!o.isBatchedMesh&&!o.material.isShaderMaterial&&!/^(tunels|ponts|lote|desgaste|pueblo-aceras)/.test(o.name)&&o.geometry.attributes.position)L.push(o)});for(const o of L)nr+=recorta(o);COD=new Map;
+  let nr=0;const L=[];es.updateMatrixWorld?.();let ce=null;es.traverse(o=>{if(o.userData?.cerca?.coches)ce=o.userData.cerca;if(o.isMesh&&!o.isInstancedMesh&&!o.isBatchedMesh&&!o.material.isShaderMaterial&&!/^(tunels|ponts|lote|desgaste|pueblo-aceras)/.test(o.name)&&o.geometry.attributes.position)L.push(o)});for(const o of L){nr+=recorta(o);await pausa()}COD=new Map;await pausa();
   const fuera=[];if(ce?.coches?.V)for(const v of ce.coches.V){const d=v.x0??v[0],e=v.y0??v[1];if(zona(d,e)&&[-2.1,-1.05,0,1.05,2.1].some(k=>hueco(d+Math.cos(v[2])*k,e+Math.sin(v[2])*k,1.05))){fuera.push([d,e]);v.x0=d;v.y0=e;v[0]=v[1]=1e7}}
   if(ce)ce.ux=1e9;
   // los de la zona de la plaza y la estación son copias instanciadas que se rehacen al andar: las que caen en el hueco se mandan bajo tierra
   const niv=new Set;es.traverse(o=>{if(o.isInstancedMesh&&o.userData.niv&&/coche|sombra3/.test(o.name))niv.add(o.userData.niv)});
   const mal=(a,o)=>{const x=a[o+12],y=-a[o+14];if(!zona(x,y))return false;const l=Math.hypot(a[o],a[o+2])||1;if(![-2.1,-1.05,0,1.05,2.1].some(k=>hueco(x+a[o]/l*k,y-a[o+2]/l*k,1.05)))return false;fuera.some(f=>Math.hypot(f[0]-x,f[1]-y)<.5)||fuera.push([x,y]);return true};
   for(const v of niv){for(let i=0;i<v.n;i++)if(mal(v.m,i*16))v.m[i*16+13]=-500;if(v.tun)continue;v.tun=true;const set=v.m.set;v.m.set=function(a,o=0){set.call(this,a,o);if(a.length===16&&mal(a,0))this[o+13]=-500}}
-  let nq=0;const limpia=(M,f)=>{for(const[k,l]of M||[]){const q=l.filter(f);if(q.length!==l.length){nq+=l.length-q.length;l.length=0;l.push(...q)}}};
+  await pausa();let nq=0;const limpia=(M,f)=>{for(const[k,l]of M||[]){const q=l.filter(f);if(q.length!==l.length){nq+=l.length-q.length;l.length=0;l.push(...q)}}};
   if(J){limpia(J.circ,c=>c.alt||!zona(c[0],c[1])||!(hueco(c[0],c[1],Math.min(.3,c[2]))||fuera.some(f=>Math.hypot(f[0]-c[0],f[1]-c[1])<1.7&&c[2]>.6&&c[2]<1.1)));limpia(J.segs,s=>s.alt||!zona(s[0],s[1])||![.1,.5,.9].some(t=>hueco(li(s[0],s[2],t),li(s[1],s[3],t),-.1)))}
   window.__tunelsInfo={nr,fuera,nq,tri:G.children.map(m=>m.geometry.index.count/3)};
   return{G,col,borde,alza,nivel,donde,IR:[]}}
