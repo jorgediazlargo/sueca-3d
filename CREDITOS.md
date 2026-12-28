@@ -461,3 +461,9 @@ Materiales con licencia [CC0 1.0](https://creativecommons.org/publicdomain/zero/
 | [concrete_pavement_02](https://polyhaven.com/a/concrete_pavement_02) | Poly Haven | Charlotte Baglioni |
 | [concrete_pavement](https://polyhaven.com/a/concrete_pavement) | Poly Haven | Charlotte Baglioni |
 | [square_concrete_pavers](https://polyhaven.com/a/square_concrete_pavers) | Poly Haven | Amal Kumar |
+
+## Bazooka
+
+- Motor de física: [Box3D](https://github.com/erincatto/box3d), de Erin Catto, licencia MIT, por medio de [box3d.js](https://github.com/isaac-mason/box3d.js), de Isaac Mason, licencia MIT.
+- La fachada que se rompe es la misma que ya estaba. Lo que aparece al romperla (forjados, tabiques, ladrillo del canto, suelo del solar y medianeras) es **inventado**: no representa el interior real de ninguna casa.
+- El arma, el polvo, el fuego y el sonido están hechos con código; no hay nada grabado ni descargado.
