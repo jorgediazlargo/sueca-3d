@@ -26,6 +26,8 @@ function crea({M,J}){ // J: lo que presta el juego
   function empuja(x,y){let ex=0,ey=0;const vis=new Set;for(const[ox,oy]of[[0,0],[RAD,0],[-RAD,0],[0,RAD],[0,-RAD]]){
       for(const s of lista(J.segs,x+ox,y+oy)||[]){if(vis.has(s)||J.salta(s,A.niv))continue;vis.add(s);const u=s[2]-s[0],v=s[3]-s[1],t=lim(0,1,((x-s[0])*u+(y-s[1])*v)/(u*u+v*v||1)),a=x-s[0]-u*t,b=y-s[1]-v*t,d=Math.hypot(a,b);if(d<RAD&&d>1e-6){const k=(RAD-d)/d;if(Math.abs(a*k)>Math.abs(ex))ex=a*k;if(Math.abs(b*k)>Math.abs(ey))ey=b*k}}
       for(const c of lista(J.circ,x+ox,y+oy)||[]){if(vis.has(c)||c===obs||J.salta(c,A.niv))continue;vis.add(c);const a=x-c[0],b=y-c[1],d=Math.hypot(a,b),r=c[2]+RAD-.06;if(d<r&&d>1e-6){const k=(r-d)/d;if(Math.abs(a*k)>Math.abs(ex))ex=a*k;if(Math.abs(b*k)>Math.abs(ey))ey=b*k}}}
+    // los que van andando y lo que haya dejado tirado el bazooka (src/trafico.js)
+    for(const c of J.trafico?.discos(x,y,A.niv)||[]){const a=x-c[0],b=y-c[1],d=Math.hypot(a,b),r=c[2]+RAD-.04;if(d<r&&d>1e-6){const k=(r-d)/d;if(Math.abs(a*k)>Math.abs(ex))ex=a*k;if(Math.abs(b*k)>Math.abs(ey))ey=b*k}}
     return ex||ey?[ex,ey]:null}
   // en el borde de lo pisable (cuneta, acera de una casa) empuja hacia dentro
   function orilla(x,y){const b=J.borde(x,y);if(b<-.12)return null;const h=.45,g=J.borde(x+h,y)-J.borde(x-h,y),k=J.borde(x,y+h)-J.borde(x,y-h),l=Math.hypot(g,k);if(l<1e-4)return null;const m=Math.min(.14,b+.13);return[-g/l*m,-k/l*m]}
@@ -48,7 +50,7 @@ function crea({M,J}){ // J: lo que presta el juego
   function resbala(dx,dy){const l=Math.hypot(dx,dy);if(l<1e-5)return false;for(const a of[.12,-.12,.3,-.3,.6,-.6]){const c=Math.cos(a),s=Math.sin(a);if(mueve((dx*c-dy*s)*.8,(dx*s+dy*c)*.8,a*.35)<9)return true}return false}
   function altura(){const u=-Math.sin(A.rum),v=Math.cos(A.rum),n=(a,b)=>J.pisa(a,b,J.niv(a,b,A.niv)??A.niv).y,d=n(A.x+u*1.3,A.y+v*1.3),t=n(A.x-u*1.3,A.y-v*1.3),i=n(A.x-v*.7,A.y+u*.7),r=n(A.x+v*.7,A.y-u*.7);return[(d+t+i+r)/4,Math.atan2(d-t,2.6),Math.atan2(r-i,1.4)]}
   function pinta(){caja.position.set(A.x,A.z,-A.y);caja.rotation.set(0,A.rum+Math.PI/2,0,'YZX');caja.rotation.z=A.cab;caja.rotation.x=-A.ala;sombra();caja.updateMatrixWorld(true)}
-  window.__cocheEst=A; // para las pruebas
+  window.__cocheEst=J.coche=A; // para las pruebas y para el tráfico
   // --- botón y velocímetro
   const css=document.createElement('style');css.textContent=`#bcoche,#kmh{display:none}.jugando #bcoche{display:flex;align-items:center;gap:8px;position:fixed;right:18px;bottom:18px;height:44px;padding:0 14px;border:0;border-radius:22px;background:#1a141090;color:#fbf6ea;font:600 14px "Avenir Next",Avenir,"Segoe UI",sans-serif;z-index:2;cursor:pointer}
 #bcoche svg{width:24px;height:24px;fill:none;stroke:#fbf6ea;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}.jugando.tactil #bcoche{right:max(12px,env(safe-area-inset-right));top:calc(max(12px,env(safe-area-inset-top)) + 58px);bottom:auto;width:48px;height:48px;padding:0;justify-content:center;border-radius:50%}.jugando.tactil #bcoche span,.jugando.tactil #bcoche kbd{display:none}
@@ -57,7 +59,7 @@ function crea({M,J}){ // J: lo que presta el juego
   const km=document.createElement('div');km.id='kmh';document.body.append(km);const tx=bt.querySelector('span');
   bt.addEventListener('click',e=>{e.stopPropagation();bt.blur();cambia()});
   addEventListener('keydown',e=>{if(e.code==='KeyF'&&!e.repeat&&man.activo&&!(e.metaKey||e.ctrlKey||e.altKey))cambia()});
-  const rot=()=>{document.body.classList.toggle('conduce',on);tx.textContent=on?'Bajar':'Coche';bt.setAttribute('aria-label',on?'Bajar del coche':'Coger el coche')};
+  const rot=()=>{A.on=on;document.body.classList.toggle('conduce',on);tx.textContent=on?'Bajar':'Coche';bt.setAttribute('aria-label',on?'Bajar del coche':'Coger el coche')};
   const quita=()=>{if(!obs)return;for(const o of obs.trio)for(const L of J.circ.values()){const i=L.indexOf(o);if(i>=0)L.splice(i,1)}obs=null};
   const deja=()=>{const[u,v]=adel(),t=[-1.3,0,1.3].map(k=>{const c=[A.x+u*k,A.y+v*k,.8];if(Math.abs(A.niv)>.5)c.alt=[A.niv-1.2,A.niv+1.8];return c});obs={trio:t};J.anade({seg:[],circ:t})};
   function cambia(){on?baja():sube()}
@@ -75,6 +77,8 @@ function crea({M,J}){ // J: lo que presta el juego
   const empujaP=(x,y)=>(lista(J.segs,x,y)||[]).some(s=>{const u=s[2]-s[0],v=s[3]-s[1],t=lim(0,1,((x-s[0])*u+(y-s[1])*v)/(u*u+v*v||1));return Math.hypot(x-s[0]-u*t,y-s[1]-v*t)<.36})||(lista(J.circ,x,y)||[]).some(c=>Math.hypot(x-c[0],y-c[1])<c[2]+.3);
   // --- motor: dos osciladores filtrados; sube con la velocidad y cambia de marcha
   function motor(){const c=J.son.c;if(!c||!J.son.m)return;if(!son){const a=c.createOscillator(),b=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();a.type='sawtooth';b.type='triangle';f.type='lowpass';f.frequency.value=260;g.gain.value=0;a.connect(f);b.connect(f);f.connect(g);g.connect(J.son.m);a.start();b.start();son={a,b,f,g}}}
+  // golpe de chapa: uno sordo y dos agudos detrás
+  const pum=k=>{const{c,m,on}=J.son;if(!c||!m||on===false)return;const t=c.currentTime,g=(d,f,q,v,l,ty)=>J.son.golpe(t+d,f,q,v*k,l,ty,[m]);g(0,260,.6,.9,.3,'lowpass');g(.012,1700+Math.random()*500,1.4,.3,.16,'bandpass');g(.07,3100,1.8,.12,.22,'bandpass')};
   function calla(){son&&J.son.c&&son.g.gain.setTargetAtTime(0,J.son.c.currentTime,.15)}
   function suena(gas){if(!son)return motor();const t=J.son.c.currentTime,v=Math.abs(A.v),m=v<5?0:v<10?1:v<16?2:3,r=[v/5,(v-2)/8,(v-5)/11,(v-8)/17][m],hz=34+58*lim(0,1.1,r);son.a.frequency.setTargetAtTime(hz,t,.07);son.b.frequency.setTargetAtTime(hz*.5,t,.07);son.f.frequency.setTargetAtTime(170+260*gas+9*v,t,.1);son.g.gain.setTargetAtTime(.028+.035*gas+.0012*v,t,.1)}
 
@@ -89,8 +93,9 @@ function crea({M,J}){ // J: lo que presta el juego
       const roz=(gas&&Math.abs(A.v)<=VM*Math.abs(gas)+.2?0:1.1+.05*Math.abs(A.v))+9.5*fr+9*ma;if(roz)A.v-=Math.sign(A.v)*Math.min(Math.abs(A.v),roz*t);
       const mx=li(.64,.05,Math.min(1,Math.abs(A.v)/25)**.75);A.vol+=(L*mx-A.vol)*(1-Math.exp(-t*(L?5:8)));
       const dr=-A.v/BAT*Math.tan(A.vol)*t,n=Math.max(1,Math.ceil(Math.abs(A.v)*t/.3));let toc=0;const x0=A.x,y0=A.y;
-      for(let i=0;i<n;i++){const[u,v]=adel(),dx=u*A.v*t/n,dy=v*A.v*t/n,c=mueve(dx,dy,dr/n);if(c===9){if(resbala(dx,dy))toc=Math.max(toc,.02);else{toc=9;break}}else toc=Math.max(toc,c)}
-      if(toc===9){if(Math.abs(A.v)>2.5&&choque<=0){J.son.c&&J.son.golpe?.(Math.min(1,Math.abs(A.v)/12));choque=.6}A.v*=-.12;if(Math.abs(A.v)<.4)A.v=0}else if(toc>.003)A.v*=Math.exp(-t*(2+Math.min(8,toc*60)));choque-=t;
+      let gol=0;for(let i=0;i<n;i++){gol=Math.max(gol,J.trafico?.topa(A)||0);const[u,v]=adel(),dx=u*A.v*t/n,dy=v*A.v*t/n,c=mueve(dx,dy,dr/n);if(c===9){if(resbala(dx,dy))toc=Math.max(toc,.02);else{toc=9;break}}else toc=Math.max(toc,c)}
+      if(gol>1.2&&choque<=0){pum(Math.min(1,gol/11));choque=.5}
+      if(toc===9){if(Math.abs(A.v)>2.5&&choque<=0){pum(Math.min(1,Math.abs(A.v)/12));choque=.6}A.v*=-.12;if(Math.abs(A.v)<.4)A.v=0}else if(toc>.003)A.v*=Math.exp(-t*(2+Math.min(8,toc*60)));choque-=t;
       const[h,c,a]=altura(),s=1-Math.exp(-t*10);A.z+=(h-A.z)*s;A.cab+=(c+lim(-.02,.02,ac*.003-fr*.018*Math.sign(A.v))-A.cab)*s;A.ala+=(a+lim(-.03,.03,A.vol*A.v*A.v*.002)-A.ala)*s;
       // la vista vuelve detrás del coche si no se toca el ratón (o el dedo) durante un momento
       const mira=Math.abs(vuelta(P.yaw-ant))>1e-4||man.mir;quieto=mira?0:quieto+t;
