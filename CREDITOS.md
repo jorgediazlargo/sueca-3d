@@ -476,3 +476,8 @@ Materiales con licencia [CC0 1.0](https://creativecommons.org/publicdomain/zero/
 - El arma, el polvo, el fuego y el sonido están hechos con código; no hay nada grabado ni descargado.
 - Los coches que explotan son los mismos que ya estaban aparcados, cortados en piezas (carrocería, ruedas, capó, portón y puertas) con código. Las abolladuras, el hollín y lo que se ve por dentro son **inventados**. Que un coche salte así por los aires es de película, no real.
 - Se pueden romper casas y coches en Sueca, en El Mareny con su playa y en la Muntanyeta. El interior de naves y silos también es inventado. No se rompen la iglesia de Sant Pere, la ermita dels Sants (tienen interior propio) ni el Pavelló Cobert. En la carretera entre Sueca y El Mareny se puede disparar, pero no hay nada que romper.
+
+## La persona asomada al mirador
+
+- En la fachada que da a las vías del edificio de la esquina norte de la Punta hay una persona apoyada en la barandilla. Es un personaje **inventado**: cuerpo, cara y ropa salen de la [Microsoft Rocketbox Avatar Library](https://github.com/microsoft/Microsoft-Rocketbox), de Microsoft, licencia MIT (Copyright (c) Microsoft Corporation), con la ropa teñida, el pelo cambiado y la postura hecha con código.
+- Los miradores de esa fachada, con sus ventanas correderas, su barandilla de vidrio y su ladrillo, se han repasado mirando una foto hecha desde las vías, que no está en el código. Las macetas y qué persianas están bajadas son aproximados; la habitación que se ve por la ventana abierta es **inventada**.
